@@ -1,0 +1,20 @@
+idea:
+  title: Neural-Symbolic learning
+  domain: artificial_intelligence
+  hypothesis: 'Investigate novel approaches to neural-symbolic learning that combine
+    neural networks with symbolic reasoning to achieve improved performance or capabilities.
+
+    '
+  background:
+    description: 'do something cool, friend!
+
+      '
+  metadata:
+    author: Chenhao Tan
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/Xh0XPDN52ZTVzDQFYf0B
+    idea_id: neural_symbolic_learning_20260619_161104_a6ac8a99
+    created_at: '2026-06-19T16:11:04.365628'
+    status: submitted
+    github_repo_name: neural-symbolic-ai-d145-claude
+    github_repo_url: https://github.com/Hypogenic-AI/neural-symbolic-ai-d145-claude
