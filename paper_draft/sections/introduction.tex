@@ -1,0 +1,71 @@
+\section{Introduction}
+\label{sec:intro}
+
+Neuro-symbolic (NeSy) learning is sold on a promise: a neural network \emph{perceives}
+symbols from raw input, a symbolic layer \emph{reasons} over those symbols, and training
+the whole pipeline end-to-end from the final answer alone (weak supervision) yields a
+model that is both accurate \emph{and} interpretable---its internal symbols mean what we
+think they mean~\citep{manhaeve2021deepproblog,badreddine2022ltn}. The entire value
+proposition of NeSy beyond raw accuracy---interpretability, debuggability, and
+out-of-distribution generalization---rests on that second property. If a model gets the
+right answer for the wrong reasons, the headline accuracy looks fine while every promise
+quietly fails.
+
+This failure mode is not hypothetical. The 2025 PRISMA systematic review of NeSy names
+explainability and trustworthiness the field's largest under-researched
+gap~\citep{colelough2025review}, and a 2025 position paper names the specific phenomenon
+``symbol hallucination''~\citep{road2025foundation}. Theoretical work has likewise shown
+that weak supervision admits ``reasoning shortcuts''~\citep{marconato2023shortcuts} and
+that the independence assumptions common to NeSy systems leave latent concepts
+under-determined~\citep{vankrieken2024independence}. Yet the canonical MNIST-addition
+literature---DeepProbLog, Scallop, LTN, Dolphin, PLIA---reports task accuracy as the
+headline and treats latent symbol accuracy as an afterthought, implicitly equating the
+two.
+
+\para{The gap.} What is missing is a controlled, fully reproducible study that (i)
+measures the \gap directly as a function of how \emph{constraining} the symbolic
+knowledge is, on identical images; (ii) quantifies how cheaply it can be closed; and
+(iii) asks whether the foundation-model-perception paradigm---a frozen, pre-grounded
+vision-language model (VLM) in place of a trained CNN---\emph{structurally} avoids it. The
+position paper of \citet{road2025foundation} raises the prompting-versus-training question
+but never connects it to reasoning shortcuts. We close that loop with real GPT-4.1 vision.
+
+\para{Our approach.} We hold the perception network, optimizer, and images fixed and vary
+only the symbolic layer, contrasting two tasks built from the same MNIST images
+(\figref{fig:grounding}). \add (``$\text{label}=a+b$'') is \emph{rigid}: no non-trivial
+relabeling of digits preserves all sums, so the only loss-zero solution grounds the digits
+correctly. \parity (``$\text{label}=(a+b)\bmod 2$'') is \emph{permissive}: collapsing all
+five even digits to one symbol and all five odd digits to another solves the task
+perfectly while discarding digit identity. We measure task accuracy, latent digit
+accuracy, and their difference (the \gap), across data sizes, random seeds, and
+mitigations, and finally with a frozen VLM perceptor.
+
+\para{Quantitative preview.} The same model reaches ${\sim}98\%$ on both tasks, but its
+digit accuracy is $0.987$ on \add and $0.114$ on \parity---a \gap of $-0.013$ versus
+$+0.866$ (Cohen's $d=12.5$, Holm-adjusted $p=7.8\times10^{-5}$). The gap is an
+optimization choice: across seeds the parity digit accuracy ranges from $0.002$ to $0.21$
+at constant task accuracy. It is cheap to close with ${\sim}50$--$100$ labeled digits
+(digit accuracy $0.11\!\to\!0.88$) but not with a uniform-marginal prior. A frozen
+\gpt perceptor cuts the parity gap to $+0.003$---${\sim}100\times$ smaller---at the cost of
+reduced pixel-noise robustness.
+
+\para{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We show the \gap in weakly-supervised NeSy is \emph{structural}: it is governed
+    by the identifiability of the symbolic knowledge, not by method quality. On identical
+    images and an identical model, a rigid constraint (addition) grounds correctly while a
+    permissive one (parity) induces a severe shortcut ($d=12.5$).
+    \item We show the gap is an optimization phenomenon (large seed variance, grows as data
+    shrinks) and is cheaply closed by ${\sim}50$--$100$ concept labels at zero
+    task-accuracy cost---while reporting an honest negative result that a popular
+    uniform-marginal prior does not help.
+    \item We show, with real GPT-4.1 vision, that a frozen foundation-model perceptor
+    \emph{structurally} escapes the gap (parity gap $+0.003$ versus $+0.866$), and we
+    measure the trade-off: it is less robust to Gaussian pixel noise than the trained CNN.
+    \item We release all code, fixed seeds, cached API responses, and figures; one command
+    reproduces every number.
+\end{itemize}
+
+\Secref{sec:related} positions our study, \secref{sec:method} describes the controlled
+setup, \secref{sec:results} reports the five experiments, and \twosecrefs{sec:discussion}{sec:conclusion}
+discuss implications and limitations.

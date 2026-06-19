@@ -1,0 +1,26 @@
+[
+  {
+    "digit_acc": 0.9433333333333334,
+    "addition_task_acc": 0.9,
+    "parity_task_acc": 0.95,
+    "n_invalid": 0,
+    "n_pairs": 300,
+    "exp": "llm_clean",
+    "model": "gpt-4.1-mini",
+    "n_images": 600,
+    "addition_grounding_gap": -0.043333333333333335,
+    "parity_grounding_gap": 0.006666666666666599
+  },
+  {
+    "digit_acc": 0.9533333333333334,
+    "addition_task_acc": 0.91,
+    "parity_task_acc": 0.9566666666666667,
+    "n_invalid": 0,
+    "n_pairs": 300,
+    "exp": "llm_clean",
+    "model": "gpt-4.1",
+    "n_images": 600,
+    "addition_grounding_gap": -0.043333333333333335,
+    "parity_grounding_gap": 0.0033333333333332993
+  }
+]

@@ -1,0 +1,65 @@
+\section{Methodology}
+\label{sec:method}
+
+\para{Problem setup.} Each example is a pair of MNIST images $(\vx_a,\vx_b)$ with hidden
+digit labels $a,b\in\{0,\dots,9\}$, observed only through a task label $y$. A LeNet-style
+\texttt{DigitCNN} with shared (Siamese) weights maps each image to a $10$-way digit
+distribution $\vp=\softmax(f_\theta(\vx))$. The predicted answer distribution is the
+marginalization over digit assignments consistent with the symbolic program, and the model
+is trained with negative log-likelihood on $y$ alone---digit labels are withheld during
+training and used only for evaluation. The \emph{only} thing that changes between our two
+tasks is the final symbolic layer:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+    \item \textbf{\add (rigid):} $P(\text{sum}=s)=\sum_{i+j=s}\vp_a[i]\,\vp_b[j]$, the
+    discrete convolution $\vp_a * \vp_b$~\citep{decroos2024plia}, computed stably in
+    log-space (vectorized by anti-diagonal grouping, ${\sim}10\times$ faster than a naive
+    Python loop).
+    \item \textbf{\parity (permissive):} $P(\text{parity}=1)=P(\text{exactly one of }a,b
+    \text{ is odd})$, computed from the same $\vp$.
+\end{itemize}
+The CNN, optimizer (Adam, lr $10^{-3}$), batch size ($256$), epochs ($10$), and data are
+identical across tasks. This is what makes the cross-task contrast a clean controlled
+experiment: any difference in grounding is attributable to the symbolic layer alone.
+
+\para{Identifiability.} \add is rigid because $\sigma(a)+\sigma(b)=a+b\ \forall a,b
+\Rightarrow \sigma=\text{identity}$: the only loss-zero relabeling is the correct one.
+\parity is permissive because any map preserving the even/odd partition is loss-zero; the
+global optimum of an independent-softmax model is to collapse the ten digits onto two
+even/odd super-symbols, discarding nine bits of digit information the task never asks for.
+The shortcut is therefore \emph{guaranteed} to exist for parity and \emph{provably absent}
+for addition.
+
+\para{Baselines.} (1) A pure-CNN control: Siamese CNN features $\to$ MLP $\to$ answer head,
+trained directly on the task label with no symbolic structure. (2) External literature
+targets for addition: DeepProbLog $97.2\%$, LTN $98.0\%$, CNN $96.0\%$. (3) Chance
+references: digit accuracy $0.10$.
+
+\para{Frozen-VLM perception.} For the foundation-model experiments we replace the trained
+CNN by a frozen \gptmini or \gpt prompted to read each digit (each $28\times28$ image
+upscaled $4\times$ to $112\times112$ nearest-neighbor, PNG, \texttt{temperature}$=0$,
+\texttt{max\_tokens}$=10$); the \emph{same} symbolic layer then computes the answer. This
+is neuro-symbolic prompting with zero task-specific training. All raw responses are cached
+to disk; we made $2400$ API calls with $0$ invalid parses.
+
+\para{Data.} We use locally prepared MNIST-Addition (DeepProbLog protocol, seed $0$):
+$30{,}000$ train and $5{,}000$ test pairs labeled only with their sum. Parity labels are
+derived from the same pairs (zero extra data). Training is subsampled to
+$\{1\text{k},3\text{k},7.5\text{k},15\text{k},30\text{k}\}$ pairs for data-efficiency
+curves. Symbol (digit) grounding is evaluated on the full $10{,}000$-image MNIST test set
+for the trained models, and on a fixed $600$-image subset for the VLM (cost control).
+
+\para{Metrics.} We report task accuracy; raw digit accuracy; permutation-aligned digit
+accuracy (Hungarian assignment on the $10\times10$ confusion matrix, which detects
+permuted-but-consistent codes); and the headline \gap $=$ task accuracy $-$ raw digit
+accuracy. We also report per-seed distributions and noise-robustness curves.
+
+\para{Statistics.} We run $5$ seeds per cell and report means with $95\%$ $t$-based
+confidence intervals. For the primary contrasts we use Welch's $t$-test and the
+non-parametric Mann--Whitney $U$ as a robustness check, Cohen's $d$ for effect size, and
+Holm--Bonferroni correction over the family of primary tests at $\alpha=0.05$.
+
+\para{Reproducibility.} All seeds are fixed. Versions: Python 3.12, torch 2.12.1+cu130,
+numpy 2.2, scipy 1.18, scikit-learn 1.9, openai 2.43. The full study runs in ${\sim}5$ min
+of GPU training ($135$ runs) plus ${\sim}2$ min of GPT-4.1-family vision calls
+(estimated $<\$2$). Raw results, cached API responses, and one reproduction command are
+released with the code.

@@ -1,0 +1,22 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+High task accuracy does \emph{not} imply correct symbol grounding. Whether a
+weakly-supervised neuro-symbolic model is right for the right reasons is governed by the
+\emph{identifiability} of its symbolic knowledge: rigid constraints (addition) ground
+correctly, while permissive constraints (parity) induce severe reasoning shortcuts---a
+\gap of $+0.87$ with effect size $d=12.5$, at identical task accuracy and on identical
+images. The gap is an optimization choice (it swings from below chance to $0.21$ across
+seeds), it is cheaply closed by ${\sim}50$--$100$ concept labels but \emph{not} by a
+uniform-marginal prior, and it is \emph{structurally avoided} by a frozen foundation-model
+perceptor (gap $+0.003$)---whose cost is reduced pixel-noise robustness, not grounding.
+
+\para{Takeaway.} Report and audit latent symbol accuracy, not just task accuracy, whenever
+the symbolic knowledge is non-identifying; a tiny concept-label budget or a pre-grounded
+foundation-model perceptor is a high-leverage defense against reasoning shortcuts.
+
+\para{Future work.} We plan to extend the rigid$\leftrightarrow$permissive axis to HWF and
+Visual Sudoku, quantify the number of distinct reasoning shortcuts as a function of the
+gap, study active selection of which concept labels matter most, probe whether mid-network
+VLM features (rather than text read-out) ground even better and more cheaply, and test
+robustness under non-Gaussian corruptions where the foundation model may regain the edge.

@@ -1,0 +1,98 @@
+[
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 0,
+    "sigma": 0.0,
+    "digit_acc": 0.9825,
+    "addition_task_acc": 0.965
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 0,
+    "sigma": 0.25,
+    "digit_acc": 0.94,
+    "addition_task_acc": 0.885
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 0,
+    "sigma": 0.5,
+    "digit_acc": 0.5775,
+    "addition_task_acc": 0.335
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 0,
+    "sigma": 1.0,
+    "digit_acc": 0.2125,
+    "addition_task_acc": 0.09
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 1,
+    "sigma": 0.0,
+    "digit_acc": 0.9925,
+    "addition_task_acc": 0.985
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 1,
+    "sigma": 0.25,
+    "digit_acc": 0.975,
+    "addition_task_acc": 0.95
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 1,
+    "sigma": 0.5,
+    "digit_acc": 0.7025,
+    "addition_task_acc": 0.515
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 1,
+    "sigma": 1.0,
+    "digit_acc": 0.25,
+    "addition_task_acc": 0.08
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 2,
+    "sigma": 0.0,
+    "digit_acc": 0.99,
+    "addition_task_acc": 0.98
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 2,
+    "sigma": 0.25,
+    "digit_acc": 0.9725,
+    "addition_task_acc": 0.945
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 2,
+    "sigma": 0.5,
+    "digit_acc": 0.705,
+    "addition_task_acc": 0.48
+  },
+  {
+    "exp": "nesy_noise",
+    "method": "trained_nesy",
+    "seed": 2,
+    "sigma": 1.0,
+    "digit_acc": 0.2425,
+    "addition_task_acc": 0.105
+  }
+]

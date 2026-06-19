@@ -1,0 +1,519 @@
+{
+  "success": true,
+  "total": 57,
+  "papers": [
+    {
+      "title": "Scallop: A Language for Neurosymbolic Programming",
+      "year": 2023,
+      "authors": "Ziyang Li, Jiani Huang, M. Naik",
+      "url": "https://api.semanticscholar.org/CorpusId:258060005",
+      "relevance": 3,
+      "abstract": "We present Scallop, a language which combines the benefits of deep learning and logical reasoning. Scallop enables users to write a wide range of neurosymbolic applications and train them in a data- and compute-efficient manner. It achieves these goals through three key features: 1) a flexible symbolic representation that is based on the relational data model; 2) a declarative logic programming language that is based on Datalog and supports recursion, aggregation, and negation; and 3) a framework for automatic and efficient differentiable reasoning that is based on the theory of provenance semirings. We evaluate Scallop on a suite of eight neurosymbolic applications from the literature. Our evaluation demonstrates that Scallop is capable of expressing algorithmic reasoning in diverse and challenging AI tasks, provides a succinct interface for machine learning programmers to integrate logical domain knowledge, and yields solutions that are comparable or superior to state-of-the-art models in terms of accuracy. Furthermore, Scallop's solutions outperform these models in aspects such as runtime and data efficiency, interpretability, and generalizability.",
+      "citations": 77
+    },
+    {
+      "title": "Scallop: From Probabilistic Deductive Databases to Scalable Differentiable Reasoning",
+      "year": 2021,
+      "authors": "Jiani Huang, Ziyang Li, Binghong Chen, Karan Samel, M. Naik, Le Song, X. Si",
+      "url": "https://www.semanticscholar.org/paper/664d297a357ecf877e34073773fc87f45ee43f27",
+      "relevance": 3,
+      "abstract": "",
+      "citations": 89
+    },
+    {
+      "title": "Dolphin: A Programmable Framework for Scalable Neurosymbolic Learning",
+      "year": 2024,
+      "authors": "Aaditya Naik, Jason Liu, Claire Wang, Saikat Dutta, Mayur Naik, Eric Wong",
+      "url": "https://api.semanticscholar.org/CorpusId:273162368",
+      "relevance": 3,
+      "abstract": "Neurosymbolic learning enables the integration of symbolic reasoning with deep learning but faces significant challenges in scaling to complex symbolic programs, large datasets, or both. We introduce DOLPHIN, a framework that tackles these challenges by supporting neurosymbolic programs in Python, executing complex symbolic reasoning on the CPU while vectorizing probabilistic computations and gradient propagation on the GPU. Across 13 benchmarks spanning tasks over text, image, and video data, with symbolic reasoning features like recursion and black-box functions, DOLPHIN converges to state-of-the-art accuracies on the more complex benchmarks while existing frameworks such as Scallop, ISED, and IndeCateR+ fail to converge within the time limit. On simpler benchmarks, DOLPHIN matches their performance, while achieving these results 1.71x to 62x faster than the baselines. Overall, DOLPHIN advances the scalability of neurosymbolic frameworks, achieving state-of-the-art efficiency and convergence on difficult benchmarks where existing frameworks struggle. The code is published at https://github.com/Dolphin-NeSy/Dolphin.",
+      "citations": 7
+    },
+    {
+      "title": "A Fast Convoluted Story: Scaling Probabilistic Inference for Integer Arithmetic",
+      "year": 2024,
+      "authors": "Lennert De Smet, Pedro Zuidberg Dos Martires",
+      "url": "https://api.semanticscholar.org/CorpusId:273375328",
+      "relevance": 3,
+      "abstract": "As illustrated by the success of integer linear programming, linear integer arithmetic is a powerful tool for modelling combinatorial problems. Furthermore, the probabilistic extension of linear programming has been used to formulate problems in neurosymbolic AI. However, two key problems persist that prevent the adoption of neurosymbolic techniques beyond toy problems. First, probabilistic inference is inherently hard, #P-hard to be precise. Second, the discrete nature of integers renders the construction of meaningful gradients challenging, which is problematic for learning. In order to mitigate these issues, we formulate linear arithmetic over integer-valued random variables as tensor manipulations that can be implemented in a straightforward fashion using modern deep learning libraries. At the core of our formulation lies the observation that the addition of two integer-valued random variables can be performed by adapting the fast Fourier transform to probabilities in the log-domain. By relying on tensor operations we obtain a differentiable data structure, which unlocks, virtually for free, gradient-based learning. In our experimental validation we show that tensorising probabilistic linear integer arithmetic and leveraging the fast Fourier transform allows us to push the state of the art by several orders of magnitude in terms of inference and learning times.",
+      "citations": 4
+    },
+    {
+      "title": "The Road to Generalizable Neuro-Symbolic Learning Should be Paved with Foundation Models",
+      "year": 2025,
+      "authors": "Adam Stein, Aaditya Naik, Neelay Velingker, Mayur Naik, Eric Wong",
+      "url": "https://api.semanticscholar.org/CorpusId:279070287",
+      "relevance": 2,
+      "abstract": "Neuro-symbolic learning was proposed to address challenges with training neural networks for complex reasoning tasks with the added benefits of interpretability, reliability, and efficiency. Neuro-symbolic learning methods traditionally train neural models in conjunction with symbolic programs, but they face significant challenges that limit them to simplistic problems. On the other hand, purely-neural foundation models now reach state-of-the-art performance through prompting rather than training, but they are often unreliable and lack interpretability. Supplementing foundation models with symbolic programs, which we call neuro-symbolic prompting, provides a way to use these models for complex reasoning tasks. Doing so raises the question: What role does specialized model training as part of neuro-symbolic learning have in the age of foundation models? To explore this question, we highlight three pitfalls of traditional neuro-symbolic learning with respect to the compute, data, and programs leading to generalization problems. This position paper argues that foundation models enable generalizable neuro-symbolic solutions, offering a path towards achieving the original goals of neuro-symbolic learning without the downsides of training from scratch.",
+      "citations": 3
+    },
+    {
+      "title": "DeepProbLog: Neural Probabilistic Logic Programming",
+      "year": 2018,
+      "authors": "Robin Manhaeve, Sebastijan Dumancic, A. Kimmig, T. Demeester, L. D. Raedt",
+      "url": "https://api.semanticscholar.org/CorpusId:44098071",
+      "relevance": 2,
+      "abstract": "We introduce DeepProbLog, a probabilistic logic programming language that incorporates deep learning by means of neural predicates. We show how existing inference and learning techniques can be adapted for the new language. Our experiments demonstrate that DeepProbLog supports both symbolic and subsymbolic representations and inference, 1) program induction, 2) probabilistic (logic) programming, and 3) (deep) learning from examples. To the best of our knowledge, this work is the first to propose a framework where general-purpose neural networks and expressive probabilistic-logical modeling and reasoning are integrated in a way that exploits the full expressiveness and strengths of both worlds and can be trained end-to-end based on examples.",
+      "citations": 747
+    },
+    {
+      "title": "The DeepLog Neurosymbolic Machine",
+      "year": 2025,
+      "authors": "Vincent Derkinderen, Robin Manhaeve, Rik Adriaensen, Lucas Van Praet, Lennert De Smet, Giuseppe Marra, L. D. Raedt",
+      "url": "https://api.semanticscholar.org/CorpusId:280686738",
+      "relevance": 2,
+      "abstract": "We contribute a theoretical and operational framework for neurosymbolic AI called DeepLog. DeepLog introduces building blocks and primitives for neurosymbolic AI that make abstraction of commonly used representations and computational mechanisms in neurosymbolic AI. DeepLog can represent and emulate a wide range of neurosymbolic systems. It consists of two key components. The first is the DeepLog language for specifying neurosymbolic models and inference tasks. This language consists of an annotated neural extension of grounded first-order logic, and makes abstraction of the type of logic, e.g. Boolean, fuzzy or probabilistic, and whether logic is used in the architecture or in the loss function. The second DeepLog component is situated at the computational level and uses extended algebraic circuits as computational graphs. Together these two components are to be considered as a neurosymbolic abstract machine, with the DeepLog language as the intermediate level of abstraction and the circuits level as the computational one. DeepLog is implemented in software, relies on the latest insights in implementing algebraic circuits on GPUs, and is declarative in that it is easy to obtain different neurosymbolic models by making different choices for the underlying algebraic structures and logics. The generality and efficiency of the DeepLog neurosymbolic machine is demonstrated through an experimental comparison between 1) different fuzzy and probabilistic logics, 2) between using logic in the architecture or in the loss function, and 3) between a standalone CPU-based implementation of a neurosymbolic AI system and a DeepLog GPU-based one.",
+      "citations": 2
+    },
+    {
+      "title": "Neural probabilistic logic programming in DeepProbLog",
+      "year": 2019,
+      "authors": "Robin Manhaeve, Sebastijan Dumancic, A. Kimmig, Thomas Demeester, L. D. Raedt",
+      "url": "https://www.semanticscholar.org/paper/ae8776059560d886904cb44faca2ca2127dcab8e",
+      "relevance": 1,
+      "abstract": "",
+      "citations": 182
+    },
+    {
+      "title": "Formal Explanations for Neuro-Symbolic AI",
+      "year": 2024,
+      "authors": "Sushmita Paul, Jinqiang Yu, Jip J. Dekker, Alexey Ignatiev, Peter J. Stuckey",
+      "url": "https://api.semanticscholar.org/CorpusId:273482614",
+      "relevance": 1,
+      "abstract": "Despite the practical success of Artificial Intelligence (AI), current neural AI algorithms face two significant issues. First, the decisions made by neural architectures are often prone to bias and brittleness. Second, when a chain of reasoning is required, neural systems often perform poorly. Neuro-symbolic artificial intelligence is a promising approach that tackles these (and other) weaknesses by combining the power of neural perception and symbolic reasoning. Meanwhile, the success of AI has made it critical to understand its behaviour, leading to the development of explainable artificial intelligence (XAI). While neuro-symbolic AI systems have important advantages over purely neural AI, we still need to explain their actions, which are obscured by the interactions of the neural and symbolic components. To address the issue, this paper proposes a formal approach to explaining the decisions of neuro-symbolic systems. The approach hinges on the use of formal abductive explanations and on solving the neuro-symbolic explainability problem hierarchically. Namely, it first computes a formal explanation for the symbolic component of the system, which serves to identify a subset of the individual parts of neural information that needs to be explained. This is followed by explaining only those individual neural inputs, independently of each other, which facilitates succinctness of hierarchical formal explanations and helps to increase the overall performance of the approach. Experimental results for a few complex reasoning tasks demonstrate practical efficiency of the proposed approach, in comparison to purely neural systems, from the perspective of explanation size, explanation time, training time, model sizes, and the quality of explanations reported.",
+      "citations": 8
+    },
+    {
+      "title": "Refining neural network predictions using background knowledge",
+      "year": 2022,
+      "authors": "Alessandro Daniele, Emile van Krieken, L. Serafini, F. V. Harmelen",
+      "url": "https://api.semanticscholar.org/CorpusId:249605305",
+      "relevance": 1,
+      "abstract": "Recent work has shown learning systems can use logical background knowledge to compensate for a lack of labeled training data. Many methods work by creating a loss function that encodes this knowledge. However, often the logic is discarded after training, even if it is still helpful at test time. Instead, we ensure neural network predictions satisfy the knowledge by refining the predictions with an extra computation step. We introduce differentiable refinement functions that find a corrected prediction close to the original prediction. We study how to effectively and efficiently compute these refinement functions. Using a new algorithm called iterative local refinement (ILR), we combine refinement functions to find refined predictions for logical formulas of any complexity. ILR finds refinements on complex SAT formulas in significantly fewer iterations and frequently finds solutions where gradient descent can not. Finally, ILR produces competitive results in the MNIST addition task.",
+      "citations": 17
+    },
+    {
+      "title": "AS2 - Attention-Based Soft Answer Sets: An End-to-End Differentiable Neuro-Soft-Symbolic Reasoning Architecture",
+      "year": 2026,
+      "authors": "Wael AbdAlmageed",
+      "url": "https://www.semanticscholar.org/paper/592cf48ced4324454aa1db2537190c2a339a633e",
+      "relevance": 1,
+      "abstract": "Neuro-symbolic artificial intelligence (AI) systems typically couple a neural perception module to a discrete symbolic solver through a non-differentiable boundary, preventing constraint-satisfaction feedback from reaching the perception encoder during training. We introduce AS2 (Attention-Based Soft Answer Sets), a fully differentiable neuro-symbolic architecture that replaces the discrete solver with a soft, continuous approximation of the Answer Set Programming (ASP) immediate consequence operator $T_P$. AS2 maintains per-position probability distributions over a finite symbol domain throughout the forward pass and trains end-to-end by minimizing the fixed-point residual of a probabilistic lift of $T_P$, thereby differentiating through the constraint check without invoking an external solver at either training or inference time. The architecture is entirely free of conventional positional embeddings. Instead, it encodes problem structure through constraint-group membership embeddings that directly reflect the declarative ASP specification, making the model agnostic to arbitrary position indexing. On Visual Sudoku, AS2 achieves 99.89% cell accuracy and 100% constraint satisfaction (verified by Clingo) across 1,000 test boards, using a greedy constrained decoding procedure that requires no external solver. On MNIST Addition with $N \\in \\{2, 4, 8\\}$ addends, AS2 achieves digit accuracy above 99.7% across all scales. These results demonstrate that a soft differentiable fixpoint operator, combined with constraint-aware attention and declarative constraint specification, can match or exceed pipeline and solver-based neuro-symbolic systems while maintaining full end-to-end differentiability.",
+      "citations": 0
+    },
+    {
+      "title": "Soft-Unification in Deep Probabilistic Logic",
+      "year": 2023,
+      "authors": "Jaron Maene, L. D. Raedt",
+      "url": "https://www.semanticscholar.org/paper/a2b22ae2b6272ab755727bb2848f95855e84b54f",
+      "relevance": 1,
+      "abstract": "A fundamental challenge in neuro-symbolic AI is to devise primitives that fuse the logical and neural concepts. The Neural Theorem Prover has proposed the notion of soft-unification to turn the symbolic comparison between terms (i.e. unification) into a comparison in embedding space. It has been shown that soft-unification is a powerful mechanism that can be used to learn logic rules in an end-to-end differentiable manner. We study soft-unification from a conceptual point and outline several desirable properties of this operation. These include non-redundancy in the proof, well-defined proof scores, and non-sparse gradients. Unfortunately, these properties are not satisfied by previous systems such as the Neural Theorem Prover. Therefore, we introduce a more principled framework called DeepSoftLog based on probabilistic rather than fuzzy semantics. Our experiments demonstrate that DeepSoftLog can outperform the state-of-the-art on neuro-symbolic benchmarks, highlighting the benefits of these properties.",
+      "citations": 21
+    },
+    {
+      "title": "Human-Inspired Neuro-Symbolic World Modeling and Logic Reasoning for Interpretable Safe UAV Landing Site Assessment",
+      "year": 2025,
+      "authors": "Weixian Qian, Tianyi Yang, Sebastian Schroder, Yao Deng, Jiaohong Yao, Xiaoxuan Cheng, Richard Han, Xi Zheng",
+      "url": "https://api.semanticscholar.org/CorpusId:282389100",
+      "relevance": 1,
+      "abstract": "Reliable assessment of safe landing sites in unstructured environments is essential for deploying Unmanned Aerial Vehicles (UAVs) in real-world applications such as delivery, inspection, and surveillance. Existing learning-based approaches often degrade under covariate shift and offer limited transparency, making their decisions difficult to interpret and validate on resource-constrained platforms. We present NeuroSymLand, a neuro-symbolic framework for marker-free UAV landing site safety assessment that explicitly separates perception-driven world modeling from logic-based safety reasoning. A lightweight segmentation model incrementally constructs a probabilistic semantic scene graph encoding objects, attributes, and spatial relations. Symbolic safety rules, synthesized offline via large language models with human-in-the-loop refinement, are executed directly over this world model at runtime to perform white-box reasoning, producing ranked landing candidates with human-readable explanations of the underlying safety constraints. Across 72 simulated and hardware-in-the-loop landing scenarios, NeuroSymLand achieves 61 successful assessments, outperforming four competitive baselines, which achieve between 37 and 57 successes. Qualitative analysis highlights its superior interpretability and transparent reasoning, while deployment incurs negligible edge overhead. Our results suggest that combining explicit world modeling with symbolic reasoning can support accurate, interpretable, and edge-deployable safety assessment in mobile systems, as demonstrated through UAV landing site assessment.",
+      "citations": 0
+    },
+    {
+      "title": "Constraint-Aware Neurosymbolic Uncertainty Quantification with Bayesian Deep Learning for Scientific Discovery",
+      "year": 2026,
+      "authors": "S. Alam, Mohammed Mudassir Uddin, Mohammed Kaif Pasha",
+      "url": "https://api.semanticscholar.org/CorpusId:284909920",
+      "relevance": 1,
+      "abstract": "Scientific Artificial Intelligence (AI) applications require models that deliver trustworthy uncertainty estimates while respecting domain constraints. Existing uncertainty quantification methods lack mechanisms to incorporate symbolic scientific knowledge, while neurosymbolic approaches operate deterministically without principled uncertainty modeling. We introduce the Constraint-Aware Neurosymbolic Uncertainty Framework (CANUF), unifying Bayesian deep learning with differentiable symbolic reasoning. The architecture comprises three components: automated constraint extraction from scientific literature, probabilistic neural backbone with variational inference, and differentiable constraint satisfaction layer ensuring physical consistency. Experiments on Materials Project (140,000+ materials), QM9 molecular properties, and climate benchmarks show CANUF reduces Expected Calibration Error by 34.7% versus Bayesian neural networks while maintaining 99.2% constraint satisfaction. Ablations reveal constraint-guided recalibration contributes 18.3% performance gain, with constraint extraction achieving 91.4% precision. CANUF provides the first end-to-end differentiable pipeline simultaneously addressing uncertainty quantification, constraint satisfaction, and interpretable explanations for scientific predictions.",
+      "citations": 1
+    },
+    {
+      "title": "Towards Probabilistic Inductive Logic Programming with Neurosymbolic Inference and Relaxation",
+      "year": 2024,
+      "authors": "Fieke Hillerstr\u00f6m, G. Burghouts",
+      "url": "https://api.semanticscholar.org/CorpusId:271916053",
+      "relevance": 1,
+      "abstract": "Abstract Many inductive logic programming (ILP) methods are incapable of learning programs from probabilistic background knowledge, for example, coming from sensory data or neural networks with probabilities. We propose Propper, which handles flawed and probabilistic background knowledge by extending ILP with a combination of neurosymbolic inference, a continuous criterion for hypothesis selection (binary cross-entropy) and a relaxation of the hypothesis constrainer (NoisyCombo). For relational patterns in noisy images, Propper can learn programs from as few as 8 examples. It outperforms binary ILP and statistical models such as a graph neural network.",
+      "citations": 6
+    },
+    {
+      "title": "A Novel Neural-symbolic System under Statistical Relational Learning",
+      "year": 2023,
+      "authors": "Dongran Yu, Xueyan Liu, Shirui Pan, Anchen Li, Bo Yang",
+      "url": "https://api.semanticscholar.org/CorpusId:262043760",
+      "relevance": 1,
+      "abstract": "A key objective in the field of artificial intelligence is to develop cognitive models that can exhibit human-like intellectual capabilities. One promising approach to achieving this is through neural-symbolic systems, which combine the strengths of deep learning and symbolic reasoning. However, current methodologies in this area face limitations in integration, generalization, and interpretability. To address these challenges, we propose a neural-symbolic framework based on statistical relational learning, referred to as NSF-SRL. This framework effectively integrates deep learning models with symbolic reasoning in a mutually beneficial manner.In NSF-SRL, the results of symbolic reasoning are utilized to refine and correct the predictions made by deep learning models, while deep learning models enhance the efficiency of the symbolic reasoning process. Through extensive experiments, we demonstrate that our approach achieves high performance and exhibits effective generalization in supervised learning, weakly supervised and zero-shot learning tasks. Furthermore, we introduce a quantitative strategy to evaluate the interpretability of the model's predictions, visualizing the corresponding logic rules that contribute to these predictions and providing insights into the reasoning process. We believe that this approach sets a new standard for neural-symbolic systems and will drive future research in the field of general artificial intelligence.",
+      "citations": 4
+    },
+    {
+      "title": "Scalable Neural-Probabilistic Answer Set Programming",
+      "year": 2023,
+      "authors": "Arseny Skryagin, Daniel Ochs, D. Dhami, K. Kersting",
+      "url": "https://www.semanticscholar.org/paper/eca78d9d53485be283758194c7600600294aa2c8",
+      "relevance": 1,
+      "abstract": "The goal of combining the robustness of neural networks and the expressiveness of symbolic methods has rekindled the interest in Neuro-Symbolic AI. Deep Probabilistic Programming Languages (DPPLs) have been developed for probabilistic logic programming to be carried out via the probability estimations of deep neural networks (DNNs). However, recent SOTA DPPL approaches allow only for limited conditional probabilistic queries and do not offer the power of true joint probability estimation. In our work, we propose an easy integration of tractable probabilistic inference within a DPPL. To this end, we introduce SLASH, a novel DPPL that consists of Neural-Probabilistic Predicates (NPPs) and a logic program, united via answer set programming (ASP). NPPs are a novel design principle allowing for combining all deep model types and combinations thereof to be represented as a single probabilistic predicate. In this context, we introduce a novel +/\u2212 notation for answering various types of probabilistic queries by adjusting the atom notations of a predicate. To scale well, we show how to prune the stochastically insignificant parts of the (ground) program, speeding up reasoning without sacrificing the predictive performance. We evaluate SLASH on various tasks, including the benchmark task of MNIST addition and Visual Question Answering (VQA).",
+      "citations": 22
+    },
+    {
+      "title": "\n \n \n \n $$\\alpha$$\n \n \u03b1\n \n ILP: thinking visual scenes as differentiable logic programs",
+      "year": 2023,
+      "authors": "Hikaru Shindo, Viktor Pfanschilling, D. Dhami, K. Kersting",
+      "url": "https://api.semanticscholar.org/CorpusId:257555026",
+      "relevance": 1,
+      "abstract": "Deep neural learning has shown remarkable performance at learning representations for visual object categorization. However, deep neural networks such as CNNs do not explicitly encode objects and relations among them. This limits their success on tasks that require a deep logical understanding of visual scenes, such as Kandinsky patterns and Bongard problems. To overcome these limitations, we introduce $$\\alpha {\\textit{ILP}}$$ \u03b1 ILP , a novel differentiable inductive logic programming framework that learns to represent scenes as logic programs\u2014intuitively, logical atoms correspond to objects, attributes, and relations, and clauses encode high-level scene information. $$\\alpha$$ \u03b1 ILP has an end-to-end reasoning architecture from visual inputs. Using it, $$\\alpha$$ \u03b1 ILP performs differentiable inductive logic programming on complex visual scenes, i.e., the logical rules are learned by gradient descent. Our extensive experiments on Kandinsky patterns and CLEVR-Hans benchmarks demonstrate the accuracy and efficiency of $$\\alpha {\\textit{ILP}}$$ \u03b1 ILP in learning complex visual-logical concepts.",
+      "citations": 42
+    },
+    {
+      "title": "SATNet: Bridging deep learning and logical reasoning using a differentiable satisfiability solver",
+      "year": 2019,
+      "authors": "Po-Wei Wang, P. Donti, Bryan Wilder, Zico Kolter",
+      "url": "https://www.semanticscholar.org/paper/d3850595d3ae7c73e9488054c9b437f75511b569",
+      "relevance": 1,
+      "abstract": "Integrating logical reasoning within deep learning architectures has been a major goal of modern AI systems. In this paper, we propose a new direction toward this goal by introducing a differentiable (smoothed) maximum satisfiability (MAXSAT) solver that can be integrated into the loop of larger deep learning systems. Our (approximate) solver is based upon a fast coordinate descent approach to solving the semidefinite program (SDP) associated with the MAXSAT problem. We show how to analytically differentiate through the solution to this SDP and efficiently solve the associated backward pass. We demonstrate that by integrating this solver into end-to-end learning systems, we can learn the logical structure of challenging problems in a minimally supervised fashion. In particular, we show that we can learn the parity function using single-bit supervision (a traditionally hard task for deep networks) and learn how to play 9x9 Sudoku solely from examples. We also solve a \"visual Sudok\" problem that maps images of Sudoku puzzles to their associated logical solutions by combining our MAXSAT solver with a traditional convolutional architecture. Our approach thus shows promise in integrating logical structures within deep learning.",
+      "citations": 313
+    },
+    {
+      "title": "Learning Reasoning Strategies in End-to-End Differentiable Proving",
+      "year": 2020,
+      "authors": "Pasquale Minervini, Sebastian Riedel, Pontus Stenetorp, Edward Grefenstette, Tim Rockt\u00e4schel",
+      "url": "https://www.semanticscholar.org/paper/2e8c84fd61c91e067dddef52ced76b824beb7013",
+      "relevance": 1,
+      "abstract": "Attempts to render deep learning models interpretable, data-efficient, and robust have seen some success through hybridisation with rule-based systems, for example, in Neural Theorem Provers (NTPs). These neuro-symbolic models can induce interpretable rules and learn representations from data via back-propagation, while providing logical explanations for their predictions. However, they are restricted by their computational complexity, as they need to consider all possible proof paths for explaining a goal, thus rendering them unfit for large-scale applications. We present Conditional Theorem Provers (CTPs), an extension to NTPs that learns an optimal rule selection strategy via gradient-based optimisation. We show that CTPs are scalable and yield state-of-the-art results on the CLUTRR dataset, which tests systematic generalisation of neural models by learning to reason over smaller graphs and evaluating on larger ones. Finally, CTPs show better link prediction results on standard benchmarks in comparison with other neural-symbolic models, while being explainable. All source code and datasets are available online. (At https://github.com/uclnlp/ctp)",
+      "citations": 104
+    },
+    {
+      "title": "Appendix for Don\u2019t Pour Cereal into Coffee: Differentiable Temporal Logic for Temporal Action Segmentation",
+      "year": 2023,
+      "authors": "Ziwei Xu, Y. Rawat, Yongkang Wong, Mohan Kankanhalli, M. Shah",
+      "url": "https://www.semanticscholar.org/paper/e17b4240808bf8e24781b1601863cd6bd0256154",
+      "relevance": 1,
+      "abstract": "",
+      "citations": 33
+    },
+    {
+      "title": "A Semantic Loss Function for Deep Learning with Symbolic Knowledge",
+      "year": 2017,
+      "authors": "Jingyi Xu, Zilu Zhang, Tal Friedman, Yitao Liang, Guy Van den Broeck",
+      "url": "https://api.semanticscholar.org/CorpusId:10306523",
+      "relevance": 1,
+      "abstract": "This paper develops a novel methodology for using symbolic knowledge in deep learning. From first principles, we derive a semantic loss function that bridges between neural output vectors and logical constraints. This loss function captures how close the neural network is to satisfying the constraints on its output. An experimental evaluation shows that it effectively guides the learner to achieve (near-)state-of-the-art results on semi-supervised multi-class classification. Moreover, it significantly increases the ability of the neural network to predict structured objects, such as rankings and paths. These discrete concepts are tremendously difficult to learn, and benefit from a tight integration of deep learning and symbolic reasoning methods.",
+      "citations": 546
+    },
+    {
+      "title": "Learning Explanatory Rules from Noisy Data",
+      "year": 2017,
+      "authors": "Richard Evans, Edward Grefenstette",
+      "url": "https://www.semanticscholar.org/paper/4df7bbe3ca7806f39a490c99f17867a0ac299bc3",
+      "relevance": 1,
+      "abstract": "Artificial Neural Networks are powerful function\n\napproximators capable of modelling solutions to\n\na wide variety of problems, both supervised and\n\nunsupervised. As their size and expressivity increases,\n\nso too does the variance of the model,\n\nyielding a nearly ubiquitous overfitting problem.\n\nAlthough mitigated by a variety of model regularisation\n\nmethods, the common cure is to seek\n\nlarge amounts of training data\u2014which is not necessarily\n\neasily obtained\u2014that sufficiently approximates\n\nthe data distribution of the domain we wish\n\nto test on. In contrast, logic programming methods\n\nsuch as Inductive Logic Programming offer an extremely\n\ndata-efficient process by which models can\n\nbe trained to reason on symbolic domains. However,\n\nthese methods are unable to deal with the variety\n\nof domains neural networks can be applied to:\n\nthey are not robust to noise in or mislabelling of inputs,\n\nand perhaps more importantly, cannot be applied\n\nto non-symbolic domains where the data is\n\nambiguous, such as operating on raw pixels. In this\n\npaper, we propose a Differentiable Inductive Logic\n\nframework (\u2202ILP), which can not only solve tasks\n\nwhich traditional ILP systems are suited for, but\n\nshows a robustness to noise and error in the training\n\ndata which ILP cannot cope with. Furthermore,\n\nas it is trained by backpropagation against a likelihood\n\nobjective, it can be hybridised by connecting\n\nit with neural networks over ambiguous data in\n\norder to be applied to domains which ILP cannot\n\naddress, while providing data efficiency and generalisation\n\nbeyond what neural networks on their own\n\ncan achieve.",
+      "citations": 552
+    },
+    {
+      "title": "Learning differentiable logic programs for abstract visual reasoning",
+      "year": 2023,
+      "authors": "Hikaru Shindo, Viktor Pfanschilling, D. Dhami, K. Kersting",
+      "url": "https://api.semanticscholar.org/CorpusId:259316368",
+      "relevance": 1,
+      "abstract": "Visual reasoning is essential for building intelligent agents that understand the world and perform problem-solving beyond perception. Differentiable forward reasoning has been developed to integrate reasoning with gradient-based machine learning paradigms. However, due to the memory intensity, most existing approaches do not bring the best of the expressivity of first-order logic, excluding a crucial ability to solve abstract visual reasoning, where agents need to perform reasoning by using analogies on abstract concepts in different scenarios. To overcome this problem, we propose NEUro-symbolic Message-pAssiNg reasoNer (NEUMANN), which is a graph-based differentiable forward reasoner, passing messages in a memory-efficient manner and handling structured programs with functors. Moreover, we propose a computationally-efficient structure learning algorithm to perform explanatory program induction on complex visual scenes. To evaluate, in addition to conventional visual reasoning tasks, we propose a new task, visual reasoning behind-the-scenes, where agents need to learn abstract programs and then answer queries by imagining scenes that are not observed. We empirically demonstrate that NEUMANN solves visual reasoning tasks efficiently, outperforming neural, symbolic, and neuro-symbolic baselines.",
+      "citations": 27
+    },
+    {
+      "title": "Neuro-Symbolic Visual Reasoning: Disentangling \"Visual\" from \"Reasoning\"",
+      "year": 2020,
+      "authors": "S. Amizadeh, Hamid Palangi, Oleksandr Polozov, Yichen Huang, K. Koishida",
+      "url": "https://api.semanticscholar.org/CorpusId:219966249",
+      "relevance": 1,
+      "abstract": "Visual reasoning tasks such as visual question answering (VQA) require an interplay of visual perception with reasoning about the question semantics grounded in perception. Various benchmarks for reasoning across language and vision like VQA, VCR and more recently GQA for compositional question answering facilitate scientific progress from perception models to visual reasoning. However, recent advances are still primarily driven by perception improvements (e.g. scene graph generation) rather than reasoning. Neuro-symbolic models such as Neural Module Networks bring the benefits of compositional reasoning to VQA, but they are still entangled with visual representation learning, and thus neural reasoning is hard to improve and assess on its own. To address this, we propose (1) a framework to isolate and evaluate the reasoning aspect of VQA separately from its perception, and (2) a novel top-down calibration technique that allows the model to answer reasoning questions even with imperfect perception. To this end, we introduce a differentiable first-order logic formalism for VQA that explicitly decouples question answering from visual perception. On the challenging GQA dataset, this framework is used to perform in-depth, disentangled comparisons between well-known VQA models leading to informative insights regarding the participating models as well as the task.",
+      "citations": 75
+    },
+    {
+      "title": "TensorLog: A Probabilistic Database Implemented Using Deep-Learning Infrastructure",
+      "year": 2020,
+      "authors": "William W. Cohen, Fan Yang, Kathryn Mazaitis",
+      "url": "https://www.semanticscholar.org/paper/31b3e84f0a66e27c53c7fe403a0c6cd2319ed797",
+      "relevance": 1,
+      "abstract": "We present an implementation of a probabilistic first-order logic called TensorLog, in which classes of logical queries are compiled into differentiable functions in a neural-network infrastructure such as Tensorflow or Theano. This leads to a close integration of probabilistic logical reasoning with deep-learning infrastructure: in particular, it enables high-performance deep learning frameworks to be used for tuning the parameters of a probabilistic logic. The integration with these frameworks enables use of GPU-based parallel processors for inference and learning, making TensorLog the first highly parallellizable probabilistic logic. Experimental results show that TensorLog scales to problems involving hundreds of thousands of knowledge-base triples and tens of thousands of examples.",
+      "citations": 65
+    },
+    {
+      "title": "Constructing a Neuro-Symbolic Mathematician from First Principles",
+      "year": 2025,
+      "authors": "Keqin Xie",
+      "url": "https://api.semanticscholar.org/CorpusId:284475429",
+      "relevance": 1,
+      "abstract": "Large Language Models (LLMs) exhibit persistent logical failures in complex reasoning due to the lack of an internal axiomatic framework. We propose Mathesis, a neuro-symbolic architecture that encodes mathematical states as higher-order hypergraphs and uses a Symbolic Reasoning Kernel (SRK)--a differentiable logic engine that maps constraints to a continuous energy landscape. By defining a global energy function E(G), where zero energy implies logical consistency, the SRK yields gradient-based signals to train a Hypergraph Transformer Brain, turning proof search into energy minimization. Multi-step deduction is enabled via Monte Carlo Tree Search and Evolutionary Proof Search, guided by learned value functions and semantic unification.",
+      "citations": 0
+    },
+    {
+      "title": "Neuro-Symbolic AI for Transparent Decision-Making in High-Stakes Domains",
+      "year": 2025,
+      "authors": "Mahima Hoque Utsha, Naimul Haque, Fabiha Nawal Aurna, Mosaddika Hoque, Bin Murad Murad, Farshid Rafiq",
+      "url": "https://www.semanticscholar.org/paper/c60e5fb4f46e4afd95198c01c0717249e15b1321",
+      "relevance": 1,
+      "abstract": "Demand for explainable AI systems that strike a balance between interpretability and predictive accuracy has increased due to the growing use of machine learning models in high-stakes fields like healthcare and legal decision-making. Despite their strength, traditional neural networks frequently lack transparency, which reduces their reliability in crucial applications. We address this by putting forth a novel neuro-symbolic AI framework that combines symbolic reasoning and neural feature extraction to produce explainable decision-making systems. Our method uses a neural encoder to map high-dimensional features to a symbolic knowledge base, where decision outputs are governed by logical rules, from complex inputs (such as legal texts or medical images). Predictions made using this hybrid architecture are guaranteed to be both data-driven and interpretable using rules that are easy for humans to understand. To optimize the symbolic component and allow end-to-end training while maintaining interpretability, we present a differentiable rule-learning mechanism. We test our framework on benchmark datasets, such as legal text classification and medical diagnostics (e.g., ChestX-ray14), and show competitive accuracy and superior explainability when compared to black-box models like transformers. Our findings demonstrate that the suggested model reduces bias by explicitly encoding domainspecific constraints in addition to offering concise, logical justifications for its choices. With implications for user trust and regulatory compliance, this work advances the field of explainable AI by providing a scalable solution for implementing reliable machine learning systems in safety-critical domains.",
+      "citations": 0
+    },
+    {
+      "title": "A-NeSI: A Scalable Approximate Method for Probabilistic Neurosymbolic Inference",
+      "year": 2022,
+      "authors": "Emile van Krieken, Thiviyan Thanapalasingam, J. Tomczak, F. V. Harmelen, A. T. Teije",
+      "url": "https://www.semanticscholar.org/paper/8951dbf60a11838c78bffde64efba73da9a297cc",
+      "relevance": 1,
+      "abstract": "We study the problem of combining neural networks with symbolic reasoning. Recently introduced frameworks for Probabilistic Neurosymbolic Learning (PNL), such as DeepProbLog, perform exponential-time exact inference, limiting the scalability of PNL solutions. We introduce Approximate Neurosymbolic Inference (A-NeSI): a new framework for PNL that uses neural networks for scalable approximate inference. A-NeSI 1) performs approximate inference in polynomial time without changing the semantics of probabilistic logics; 2) is trained using data generated by the background knowledge; 3) can generate symbolic explanations of predictions; and 4) can guarantee the satisfaction of logical constraints at test time, which is vital in safety-critical applications. Our experiments show that A-NeSI is the first end-to-end method to solve three neurosymbolic tasks with exponential combinatorial scaling. Finally, our experiments show that A-NeSI achieves explainability and safety without a penalty in performance.",
+      "citations": 55
+    },
+    {
+      "title": "REASON: Accelerating Probabilistic Logical Reasoning for Scalable Neuro-Symbolic Intelligence",
+      "year": 2026,
+      "authors": "Zishen Wan, Che-Kai Liu, Jiayi Qian, Hanchen Yang, A. Raychowdhury, Tushar Krishna",
+      "url": "https://api.semanticscholar.org/CorpusId:285101526",
+      "relevance": 1,
+      "abstract": "Neuro-symbolic AI systems integrate neural perception with symbolic and probabilistic reasoning to enable dataefficient, interpretable, and robust intelligence beyond purely neural models. Although this compositional paradigm has shown superior performance in domains such as mathematical reasoning, planning, and verification, its deployment remains challenging due to severe inefficiencies in symbolic and probabilistic inference. Through systematic analysis of representative neurosymbolic workloads, we identify probabilistic logical reasoning as the inefficiency bottleneck, characterized by irregular control flow, low arithmetic intensity, uncoalesced memory accesses, and poor hardware utilization on CPUs and GPUs. This paper presents REASON, an integrated acceleration framework for probabilistic logical reasoning in neuro-symbolic AI. At the algorithm level, REASON introduces a unified directed acyclic graph representation that captures common structure across symbolic and probabilistic models, coupled with adaptive pruning and regularization. At the architecture level, REASON features a reconfigurable, tree-based processing fabric optimized for irregular traversal, symbolic deduction, and probabilistic aggregation. At the system level, REASON is tightly integrated with GPU streaming multiprocessors through a programmable interface and multi-level pipeline that efficiently orchestrates neural, symbolic, and probabilistic execution. Evaluated across six neurosymbolic workloads, REASON achieves 1 2 \u2212 5 0 \u00d7 speedup and 310-681 \u00d7 energy efficiency over desktop and edge GPUs under TSMC 28 nm node. REASON enables real-time probabilistic logical reasoning, completing end-to-end tasks in 0.8 s with $6 \\text{mm}^{2}$ area and 2.12 W power, demonstrating that targeted acceleration of probabilistic logical reasoning is critical for practical and scalable neuro-symbolic AI and positioning REASON as a foundational system architecture for next-generation cognitive intelligence.",
+      "citations": 1
+    },
+    {
+      "title": "Bridging Logic and Learning: A Neural-Symbolic Approach for Enhanced Reasoning in Neural Models (ASPER)",
+      "year": 2023,
+      "authors": "F. Machot",
+      "url": "https://api.semanticscholar.org/CorpusId:266361867",
+      "relevance": 1,
+      "abstract": "Neural-symbolic learning, an intersection of neural networks and symbolic reasoning, aims to blend neural networks' learning capabilities with symbolic AI's interpretability and reasoning. This paper introduces an approach designed to improve the performance of neural models in learning reasoning tasks. It achieves this by integrating Answer Set Programming (ASP) solvers and domain-specific expertise, which is an approach that diverges from traditional complex neural-symbolic models. In this paper, a shallow artificial neural network (ANN) is specifically trained to solve Sudoku puzzles with minimal training data. The model has a unique loss function that integrates losses calculated using the ASP solver outputs, effectively enhancing its training efficiency. Most notably, the model shows a significant improvement in solving Sudoku puzzles using only 12 puzzles for training and testing without hyperparameter tuning. This advancement indicates that the model's enhanced reasoning capabilities have practical applications, extending well beyond Sudoku puzzles to potentially include a variety of other domains. The code can be found on GitHub: https://github.com/Fadi2200/ASPEN.",
+      "citations": 2
+    },
+    {
+      "title": "Solving olympiad geometry without human demonstrations",
+      "year": 2024,
+      "authors": "Trieu H. Trinh, Yuhuai Wu, Quoc V. Le, He He, Thang Luong",
+      "url": "https://www.semanticscholar.org/paper/9b093787f9be3d480cd11f8ec6ca5b0e44050d6d",
+      "relevance": 1,
+      "abstract": "Proving mathematical theorems at the olympiad level represents a notable milestone in human-level automated reasoning1\u20134, owing to their reputed difficulty among the world\u2019s best talents in pre-university mathematics. Current machine-learning approaches, however, are not applicable to most mathematical domains owing to the high cost of translating human proofs into machine-verifiable format. The problem is even worse for geometry because of its unique translation challenges1,5, resulting in severe scarcity of training data. We propose AlphaGeometry, a theorem prover for Euclidean plane geometry that sidesteps the need for human demonstrations by synthesizing millions of theorems and proofs across different levels of complexity. AlphaGeometry is a neuro-symbolic system that uses a neural language model, trained from scratch on our large-scale synthetic data, to guide a symbolic deduction engine through infinite branching points in challenging problems. On a test set of 30 latest olympiad-level problems, AlphaGeometry solves 25, outperforming the previous best method that only solves ten problems and approaching the performance of an average International Mathematical Olympiad (IMO) gold medallist. Notably, AlphaGeometry produces human-readable proofs, solves all geometry problems in the IMO 2000 and 2015 under human expert evaluation and discovers a generalized version of a translated IMO theorem in 2004. A new neuro-symbolic theorem prover for Euclidean plane geometry trained from scratch on millions of synthesized theorems and proofs outperforms the previous best method and reaches the performance of an olympiad gold medallist.",
+      "citations": 769
+    },
+    {
+      "title": "NeurASP: Embracing Neural Networks into Answer Set Programming",
+      "year": 2020,
+      "authors": "Zhun Yang, Adam Ishay, Joohyung Lee",
+      "url": "https://www.semanticscholar.org/paper/8794f6169c693fb85c809bb663172d1277d11a83",
+      "relevance": 1,
+      "abstract": "We present NeurASP, a simple extension of answer set programs by embracing neural networks. By treating the neural network output as the probability distribution over atomic facts in answer set programs, NeurASP provides a simple and effective way to integrate sub-symbolic and symbolic computation. We demonstrate how NeurASP can make use of a pre-trained neural network in symbolic computation and how it can improve the neural network's perception result by applying symbolic reasoning in answer set programming. Also, NeurASP can make use of ASP rules to train a neural network better so that a neural network not only learns from implicit correlations from the data but also from the explicit complex semantic constraints expressed by the rules.",
+      "citations": 214
+    },
+    {
+      "title": "Right for the Right Concept: Revising Neuro-Symbolic Concepts by Interacting with their Explanations",
+      "year": 2020,
+      "authors": "Wolfgang Stammer, P. Schramowski, K. Kersting",
+      "url": "https://api.semanticscholar.org/CorpusId:227162700",
+      "relevance": 1,
+      "abstract": "Most explanation methods in deep learning map importance estimates for a model\u2019s prediction back to the original input space. These \"visual\" explanations are often insufficient, as the model\u2019s actual concept remains elusive. Moreover, without insights into the model\u2019s semantic concept, it is difficult \u2014if not impossible\u2014 to intervene on the model\u2019s behavior via its explanations, called Explanatory Interactive Learning. Consequently, we propose to intervene on a Neuro-Symbolic scene representation, which allows one to revise the model on the semantic level, e.g. \"never focus on the color to make your decision\". We compiled a novel confounded visual scene data set, the CLEVR-Hans data set, capturing complex compositions of different objects. The results of our experiments on CLEVR-Hans demonstrate that our semantic explanations, i.e. compositional explanations at a per-object level, can identify confounders that are not identifiable using \"visual\" explanations only. More importantly, feedback on this semantic level makes it possible to revise the model from focusing on these factors.",
+      "citations": 137
+    },
+    {
+      "title": "Neurosymbolic AI: the 3rd wave",
+      "year": 2020,
+      "authors": "A. Garcez, L. Lamb",
+      "url": "https://api.semanticscholar.org/CorpusId:228083996",
+      "relevance": 1,
+      "abstract": "Current advances in Artificial Intelligence (AI) and Machine Learning have achieved unprecedented impact across research communities and industry. Nevertheless, concerns around trust, safety, interpretability and accountability of AI were raised by influential thinkers. Many identified the need for well-founded knowledge representation and reasoning to be integrated with deep learning and for sound explainability. Neurosymbolic computing has been an active area of research for many years seeking to bring together robust learning in neural networks with reasoning and explainability by offering symbolic representations for neural models. In this paper, we relate recent and early research in neurosymbolic AI with the objective of identifying the most important ingredients of neurosymbolic AI systems. We focus on research that integrates in a principled way neural network-based learning with symbolic knowledge representation and logical reasoning. Finally, this review identifies promising directions and challenges for the next decade of AI research from the perspective of neurosymbolic computing, commonsense reasoning and causal explanation.",
+      "citations": 526
+    },
+    {
+      "title": "Neural Symbolic Reader: Scalable Integration of Distributed and Symbolic Representations for Reading Comprehension",
+      "year": 2020,
+      "authors": "Xinyun Chen, Chen Liang, Adams Wei Yu, Denny Zhou, D. Song, Quoc V. Le",
+      "url": "https://www.semanticscholar.org/paper/b9a5aa5db8836744ff2073e8368520b7a614049f",
+      "relevance": 1,
+      "abstract": "",
+      "citations": 109
+    },
+    {
+      "title": "Closed Loop Neural-Symbolic Learning via Integrating Neural Perception, Grammar Parsing, and Symbolic Reasoning",
+      "year": 2020,
+      "authors": "Qing Li, Siyuan Huang, Yining Hong, Yixin Chen, Y. Wu, Song-Chun Zhu",
+      "url": "https://www.semanticscholar.org/paper/5b0835865e6d27e825dda1026e3a369986f3ad23",
+      "relevance": 1,
+      "abstract": "The goal of neural-symbolic computation is to integrate the connectionist and symbolist paradigms. Prior methods learn the neural-symbolic models using reinforcement learning (RL) approaches, which ignore the error propagation in the symbolic reasoning module and thus converge slowly with sparse rewards. In this paper, we address these issues and close the loop of neural-symbolic learning by (1) introducing the \\textbf{grammar} model as a \\textit{symbolic prior} to bridge neural perception and symbolic reasoning, and (2) proposing a novel \\textbf{back-search} algorithm which mimics the top-down human-like learning procedure to propagate the error through the symbolic reasoning module efficiently. We further interpret the proposed learning framework as maximum likelihood estimation using Markov chain Monte Carlo sampling and the back-search algorithm as a Metropolis-Hastings sampler. The experiments are conducted on two weakly-supervised neural-symbolic tasks: (1) handwritten formula recognition on the newly introduced HWF dataset; (2) visual question answering on the CLEVR dataset. The results show that our approach significantly outperforms the RL methods in terms of performance, converging speed, and data efficiency. Our code and data are released at \\url{this https URL}.",
+      "citations": 93
+    },
+    {
+      "title": "Neural-Symbolic VQA: Disentangling Reasoning from Vision and Language Understanding",
+      "year": 2018,
+      "authors": "Kexin Yi, Jiajun Wu, Chuang Gan, A. Torralba, Pushmeet Kohli, J. Tenenbaum",
+      "url": "https://www.semanticscholar.org/paper/9d15ebe3f5aaf32a9f835f88703241461324c35b",
+      "relevance": 1,
+      "abstract": "We marry two powerful ideas: deep representation learning for visual recognition and language understanding, and symbolic program execution for reasoning. Our neural-symbolic visual question answering (NS-VQA) system first recovers a structural scene representation from the image and a program trace from the question. It then executes the program on the scene representation to obtain an answer. Incorporating symbolic structure as prior knowledge offers three unique advantages. First, executing programs on a symbolic space is more robust to long program traces; our model can solve complex reasoning tasks better, achieving an accuracy of 99.8% on the CLEVR dataset. Second, the model is more data- and memory-efficient: it performs well after learning on a small number of training data; it can also encode an image into a compact representation, requiring less storage than existing methods for offline question answering. Third, symbolic program execution offers full transparency to the reasoning process; we are thus able to interpret and diagnose each execution step.",
+      "citations": 707
+    },
+    {
+      "title": "Towards Efficient Neuro-Symbolic AI: From Workload Characterization to Hardware Architecture",
+      "year": 2024,
+      "authors": "Zishen Wan, Che-Kai Liu, Hanchen Yang, Ritik Raj, Chaojian Li, Haoran You, Yonggan Fu, Cheng Wan, Sixu Li, Youbin Kim, A. Samajdar, Y. Lin, Mohamed Ibrahim, Jan M. Rabaey, Tushar Krishna, A. Raychowdhury",
+      "url": "https://api.semanticscholar.org/CorpusId:272738091",
+      "relevance": 1,
+      "abstract": "The remarkable advancements in artificial intelligence (AI), primarily driven by deep neural networks, are facing challenges surrounding unsustainable computational trajectories, limited robustness, and a lack of explainability. To develop next-generation cognitive AI systems, neuro-symbolic AI emerges as a promising paradigm, fusing neural and symbolic approaches to enhance interpretability, robustness, and trustworthiness, while facilitating learning from much less data. Recent neuro-symbolic systems have demonstrated great potential in collaborative human-AI scenarios with reasoning and cognitive capabilities. In this paper, we aim to understand the workload characteristics and potential architectures for neuro-symbolic AI. We first systematically categorize neuro-symbolic AI algorithms, and then experimentally evaluate and analyze them in terms of runtime, memory, computational operators, sparsity, and system characteristics on CPUs, GPUs, and edge SoCs. Our studies reveal that neuro-symbolic models suffer from inefficiencies on off-the-shelf hardware, due to the memory-bound nature of vector-symbolic and logical operations, complex flow control, data dependencies, sparsity variations, and limited scalability. Based on profiling insights, we suggest cross-layer optimization solutions and present a hardware acceleration case study for vector-symbolic architecture to improve the performance, efficiency, and scalability of neuro-symbolic computing. Finally, we discuss the challenges and potential future directions of neuro-symbolic AI from both system and architectural perspectives.",
+      "citations": 27
+    },
+    {
+      "title": "Human-Driven FOL Explanations of Deep Learning",
+      "year": 2020,
+      "authors": "Lei Feng, Senlin Shu, Zhuoyi Lin, Fengmao Lv, Li Li, Bo An",
+      "url": "https://www.semanticscholar.org/paper/22298d12bfd586d0a6eb2f62da1937ab876e41c8",
+      "relevance": 1,
+      "abstract": "Deep neural networks are usually considered black-boxes due to their complex internal architecture, that cannot straightforwardly provide human-understandable explanations on how they behave. Indeed, Deep Learning is still viewed with skepticism in those real-world domains in which incorrect predictions may produce critical effects. This is one of the reasons why in the last few years Explainable Artificial Intelligence (XAI) techniques have gained a lot of attention in the scientific community. In this paper, we focus on the case of multi-label classification, proposing a neural network that learns the relationships among the predictors associated to each class, yielding First-Order Logic (FOL)-based descriptions. Both the explanation-related network and the classification-related network are jointly learned, thus implicitly introducing a latent dependency between the development of the explanation mechanism and the development of the classifiers. Our model can integrate human-driven preferences that guide the learning-to-explain process, and it is presented in a unified framework. Different typologies of explanations are evaluated in distinct experiments, showing that the proposed approach discovers new knowledge and can improve the classifier performance.",
+      "citations": 217
+    },
+    {
+      "title": "Reasoning in Computer Vision: Taxonomy, Models, Tasks, and Methodologies",
+      "year": 2025,
+      "authors": "Ayushman Sarkar, Mohd. Yamani Idna Idris, Zhenyu Yu",
+      "url": "https://api.semanticscholar.org/CorpusId:280649756",
+      "relevance": 1,
+      "abstract": "Visual reasoning matters for many computer vision tasks that go beyond surface-level object detection and classification. Despite progress in relational, symbolic, temporal, causal, and commonsense reasoning, existing surveys typically cover only one part of the problem, such as visual question answering, scene-graph generation, neuro-symbolic AI, or multimodal chain-of-thought, and rarely analyze reasoning types, methodologies, and evaluation protocols together. This survey addresses that gap. Following a structured literature review, we group visual reasoning into five major types (relational, symbolic, temporal, causal, and commonsense) and examine how each is implemented across methods that range from graph-based models, memory networks, attention mechanisms, and neuro-symbolic systems to reasoning with vision-language models (VLMs) and multimodal large language models (MLLMs), including visual chain-of-thought, visual programming, and tool-augmented and test-time reasoning. We then review evaluation protocols for functional correctness, structural consistency, and causal validity, and we analyze their limits in generalizability, reproducibility, faithfulness, and explanatory power. We also identify open challenges: scaling to complex scenes, integrating symbolic and neural paradigms more deeply, the shortage of comprehensive benchmarks, language-prior shortcuts and hallucination in foundation models, and reasoning under weak supervision. Finally, we set out a research agenda for vision systems and argue that connecting perception and reasoning is necessary for transparent, trustworthy, and cross-domain models, especially in high-stakes settings such as autonomous driving and medical diagnostics.",
+      "citations": 20
+    },
+    {
+      "title": "The KANDY Benchmark: Incremental Neuro-Symbolic Learning and Reasoning with Kandinsky Patterns",
+      "year": 2024,
+      "authors": "Luca Salvatore Lorello, Marco Lippi, S. Melacci",
+      "url": "https://api.semanticscholar.org/CorpusId:268033655",
+      "relevance": 1,
+      "abstract": "Artificial intelligence is continuously seeking novel challenges and benchmarks to effectively measure performance and to advance the state-of-the-art. In this paper we introduce KANDY, a benchmarking framework that can be used to generate a variety of learning and reasoning tasks inspired by Kandinsky patterns. By creating curricula of binary classification tasks with increasing complexity and with sparse supervisions, KANDY can be used to implement benchmarks for continual and semi-supervised learning, with a specific focus on symbol compositionality. Classification rules are also provided in the ground truth to enable analysis of interpretable solutions. Together with the benchmark generation pipeline, we release two curricula, an easier and a harder one, that we propose as new challenges for the research community. With a thorough experimental evaluation, we show how both state-of-the-art neural models and purely symbolic approaches struggle with solving most of the tasks, thus calling for the application of advanced neuro-symbolic methods trained over time.",
+      "citations": 6
+    },
+    {
+      "title": "Generative Neurosymbolic Machines",
+      "year": 2020,
+      "authors": "Jindong Jiang, Sungjin Ahn",
+      "url": "https://www.semanticscholar.org/paper/1e7a259e840c1f56e1760718422d7aed7a2c94ed",
+      "relevance": 1,
+      "abstract": "Reconciling symbolic and distributed representations is a crucial challenge that can potentially resolve the limitations of current deep learning. Remarkable advances in this direction have been achieved recently via generative object-centric representation models. While learning a recognition model that infers object-centric symbolic representations like bounding boxes from raw images in an unsupervised way, no such model can provide another important ability of a generative model, i.e., generating (sampling) according to the structure of learned world density. In this paper, we propose Generative Neurosymbolic Machines, a generative model that combines the benefits of distributed and symbolic representations to support both structured representations of symbolic components and density-based generation. These two crucial properties are achieved by a two-layer latent hierarchy with the global distributed latent for flexible density modeling and the structured symbolic latent map. To increase the model flexibility in this hierarchical structure, we also propose the StructDRAW prior. In experiments, we show that the proposed model significantly outperforms the previous structured representation models as well as the state-of-the-art non-structured generative models in terms of both structure accuracy and image generation quality.",
+      "citations": 73
+    },
+    {
+      "title": "Web question answering with neurosymbolic program synthesis",
+      "year": 2021,
+      "authors": "Qiaochu Chen, Aaron Lamoreaux, Xinyu Wang, Greg Durrett, O. Bastani, I\u015f\u0131l Dillig",
+      "url": "https://www.semanticscholar.org/paper/93b9c18e5e4924f793241bb0fc359741032c9ff6",
+      "relevance": 1,
+      "abstract": "In this paper, we propose a new technique based on program synthesis for extracting information from webpages. Given a natural language query and a few labeled webpages, our method synthesizes a program that can be used to extract similar types of information from other unlabeled webpages. To handle websites with diverse structure, our approach employs a neurosymbolic DSL that incorporates both neural NLP models as well as standard language constructs for tree navigation and string manipulation. We also propose an optimal synthesis algorithm that generates all DSL programs that achieve optimal F1 score on the training examples. Our synthesis technique is compositional, prunes the search space by exploiting a monotonicity property of the DSL, and uses transductive learning to select programs with good generalization power. We have implemented these ideas in a new tool called WebQA and evaluate it on 25 different tasks across multiple domains. Our experiments show that WebQA significantly outperforms existing tools such as state-of-the-art question answering models and wrapper induction systems.",
+      "citations": 32
+    },
+    {
+      "title": "PEIRCE: Unifying Material and Formal Reasoning via LLM-Driven Neuro-Symbolic Refinement",
+      "year": 2025,
+      "authors": "Xin Quan, Marco Valentino, Danilo S. Carvalho, Dhairya Dalal, Andr\u00e9 Freitas",
+      "url": "https://api.semanticscholar.org/CorpusId:277622180",
+      "relevance": 1,
+      "abstract": "A persistent challenge in AI is the effective integration of material and formal inference - the former concerning the plausibility and contextual relevance of arguments, while the latter focusing on their logical and structural validity. Large Language Models (LLMs), by virtue of their extensive pre-training on large textual corpora, exhibit strong capabilities in material inference. However, their reasoning often lacks formal rigour and verifiability. At the same time, LLMs' linguistic competence positions them as a promising bridge between natural and formal languages, opening up new opportunities for combining these two modes of reasoning. In this paper, we introduce PEIRCE, a neuro-symbolic framework designed to unify material and formal inference through an iterative conjecture-criticism process. Within this framework, LLMs play the central role of generating candidate solutions in natural and formal languages, which are then evaluated and refined via interaction with external critique models. These critiques include symbolic provers, which assess formal validity, as well as soft evaluators that measure the quality of the generated arguments along linguistic and epistemic dimensions such as plausibility, coherence, and parsimony. While PEIRCE is a general-purpose framework, we demonstrate its capabilities in the domain of natural language explanation generation - a setting that inherently demands both material adequacy and formal correctness.",
+      "citations": 11
+    },
+    {
+      "title": "Neuro-Symbolic Concepts",
+      "year": 2025,
+      "authors": "Jiayuan Mao, Josh Tenenbaum, Jiajun Wu",
+      "url": "https://api.semanticscholar.org/CorpusId:278481662",
+      "relevance": 1,
+      "abstract": "This article presents a concept-centric paradigm for building agents that can learn continually and reason flexibly. The concept-centric agent utilizes a vocabulary of neuro-symbolic concepts. These concepts, such as object, relation, and action concepts, are grounded on sensory inputs and actuation outputs. They are also compositional, allowing for the creation of novel concepts through their structural combination. To facilitate learning and reasoning, the concepts are typed and represented using a combination of symbolic programs and neural network representations. Leveraging such neuro-symbolic concepts, the agent can efficiently learn and recombine them to solve various tasks across different domains, ranging from 2D images, videos, 3D scenes, and robotic manipulation tasks. This concept-centric framework offers several advantages, including data efficiency, compositional generalization, continual learning, and zero-shot transfer.",
+      "citations": 9
+    },
+    {
+      "title": "Visual Sudoku Puzzle Classification: A Suite of Collective Neuro-Symbolic Tasks",
+      "year": 2022,
+      "authors": "Eriq Augustine, Connor Pryor, Charles Dickens, J. Pujara, William Yang Wang, L. Getoor",
+      "url": "https://www.semanticscholar.org/paper/6ee39bd7166a0cdd5e2472c5d2f784bd2b3f4fe6",
+      "relevance": 1,
+      "abstract": "",
+      "citations": 17
+    },
+    {
+      "title": "Injecting Logical Background Knowledge into Embeddings for Relation Extraction",
+      "year": 2015,
+      "authors": "Tim Rockt\u00e4schel, Sameer Singh, Sebastian Riedel",
+      "url": "https://www.semanticscholar.org/paper/822f1ed9a76a57cc19d8fda7745365b97130b97a",
+      "relevance": 1,
+      "abstract": "Matrix factorization approaches to relation extraction provide several attractive features: they support distant supervision, handle open schemas, and leverage unlabeled data. Unfortunately, these methods share a shortcoming with all other distantly supervised approaches: they cannot learn to extract target relations without existing data in the knowledge base, and likewise, these models are inaccurate for relations with sparse data. Rule-based extractors, on the other hand, can be easily extended to novel relations and improved for existing but inaccurate relations, through first-order formulae that capture auxiliary domain knowledge. However, usually a large set of such formulae is necessary to achieve generalization. In this paper, we introduce a paradigm for learning low-dimensional embeddings of entity-pairs and relations that combine the advantages of matrix factorization with first-order logic domain knowledge. We introduce simple approaches for estimating such embeddings, as well as a novel training algorithm to jointly optimize over factual and first-order logic information. Our results show that this method is able to learn accurate extractors with little or no distant supervision alignments, while at the same time generalizing to textual patterns that do not appear in the formulae.",
+      "citations": 278
+    },
+    {
+      "title": "NeuroShield: A Neuro-Symbolic Framework for Adversarial Robustness",
+      "year": 2026,
+      "authors": "Ali Shafiee Sarvestani, Jason Schmidt, Arman Roohi",
+      "url": "https://api.semanticscholar.org/CorpusId:284911966",
+      "relevance": 1,
+      "abstract": "Adversarial vulnerability and lack of interpretability are critical limitations of deep neural networks, especially in safety-sensitive settings such as autonomous driving. We introduce \\DesignII, a neuro-symbolic framework that integrates symbolic rule supervision into neural networks to enhance both adversarial robustness and explainability. Domain knowledge is encoded as logical constraints over appearance attributes such as shape and color, and enforced through semantic and symbolic logic losses applied during training. Using the GTSRB dataset, we evaluate robustness against FGSM and PGD attacks at a standard $\\ell_\\infty$ perturbation budget of $\\varepsilon = 8/255$. Relative to clean training, standard adversarial training provides modest improvements in robustness ($\\sim$10 percentage points). Conversely, our FGSM-Neuro-Symbolic and PGD-Neuro-Symbolic models achieve substantially larger gains, improving adversarial accuracy by 18.1\\% and 17.35\\% over their corresponding adversarial-training baselines, representing roughly a three-fold larger robustness gain than standard adversarial training provides when both are measured relative to the same clean-training baseline, without reducing clean-sample accuracy. Compared to transformer-based defenses such as LNL-MoEx, which require heavy architectures and extensive data augmentation, our PGD-Neuro-Symbolic variant attains comparable or superior robustness using a ResNet18 backbone trained for 10 epochs. These results show that symbolic reasoning offers an effective path to robust and interpretable AI.",
+      "citations": 0
+    },
+    {
+      "title": "A Remedy to Compute-in-Memory with Dynamic Random Access Memory: 1FeFET-1C Technology for Neuro-Symbolic AI",
+      "year": 2024,
+      "authors": "Xunzhao Yin, H. E. Barkam, F. M\u00fcller, Yu Jiang, Mohsen Imani, S. Abdulazhanov, Alptekin Vardar, N. Laleni, Zijian Zhao, Jiahui Duan, Zhiguo Shi, Siddharth Joshi, M. Niemier, Xiaobo Sharon Hu, Cheng Zhuo, T. K\u00e4mpfe, Kai Ni",
+      "url": "https://api.semanticscholar.org/CorpusId:273502670",
+      "relevance": 1,
+      "abstract": "Neuro-symbolic artificial intelligence (AI) excels at learning from noisy and generalized patterns, conducting logical inferences, and providing interpretable reasoning. Comprising a 'neuro' component for feature extraction and a 'symbolic' component for decision-making, neuro-symbolic AI has yet to fully benefit from efficient hardware accelerators. Additionally, current hardware struggles to accommodate applications requiring dynamic resource allocation between these two components. To address these challenges-and mitigate the typical data-transfer bottleneck of classical Von Neumann architectures-we propose a ferroelectric charge-domain compute-in-memory (CiM) array as the foundational processing element for neuro-symbolic AI. This array seamlessly handles both the critical multiply-accumulate (MAC) operations of the 'neuro' workload and the parallel associative search operations of the 'symbolic' workload. To enable this approach, we introduce an innovative 1FeFET-1C cell, combining a ferroelectric field-effect transistor (FeFET) with a capacitor. This design, overcomes the destructive sensing limitations of DRAM in CiM applications, while capable of capitalizing decades of DRAM expertise with a similar cell structure as DRAM, achieves high immunity against FeFET variation-crucial for neuro-symbolic AI-and demonstrates superior energy efficiency. The functionalities of our design have been successfully validated through SPICE simulations and prototype fabrication and testing. Our hardware platform has been benchmarked in executing typical neuro-symbolic AI reasoning tasks, showing over 2x improvement in latency and 1000x improvement in energy efficiency compared to GPU-based implementations.",
+      "citations": 6
+    },
+    {
+      "title": "Lifted Rule Injection for Relation Embeddings",
+      "year": 2016,
+      "authors": "T. Demeester, Tim Rockt\u00e4schel, Sebastian Riedel",
+      "url": "https://www.semanticscholar.org/paper/a1fb4e2029af4a118a045cf9dc7c00d65047f8df",
+      "relevance": 1,
+      "abstract": "Methods based on representation learning currently hold the state-of-the-art in many natural language processing and knowledge base inference tasks. Yet, a major challenge is how to efficiently incorporate commonsense knowledge into such models. A recent approach regularizes relation and entity representations by propositionalization of first-order logic rules. However, propositionalization does not scale beyond domains with only few entities and rules. In this paper we present a highly efficient method for incorporating implication rules into distributed representations for automated knowledge base construction. We map entity-tuple embeddings into an approximately Boolean space and encourage a partial ordering over relation embeddings based on implication rules mined from WordNet. Surprisingly, we find that the strong restriction of the entity-tuple embedding space does not hurt the expressiveness of the model and even acts as a regularizer that improves generalization. By incorporating few commonsense rules, we achieve an increase of 2 percentage points mean average precision over a matrix factorization baseline, while observing a negligible increase in runtime.",
+      "citations": 153
+    },
+    {
+      "title": "ProRAC: A Neuro-symbolic Method for Reasoning about Actions with LLM-based Progression",
+      "year": 2025,
+      "authors": "Hao Wu, Yongmei Liu",
+      "url": "https://api.semanticscholar.org/CorpusId:283103638",
+      "relevance": 1,
+      "abstract": "In this paper, we propose ProRAC (Progression-based Reasoning about Actions and Change), a neuro-symbolic framework that leverages LLMs to tackle RAC problems. ProRAC extracts fundamental RAC elements including actions and questions from the problem, progressively executes each action to derive the final state, and then evaluates the query against the progressed state to arrive at an answer. We evaluate ProRAC on several RAC benchmarks, and the results demonstrate that our approach achieves strong performance across different benchmarks, domains, LLM backbones, and types of RAC tasks.",
+      "citations": 1
+    },
+    {
+      "title": "LearnAD: Learning Interpretable Rules for Brain Networks in Alzheimer's Disease Classification",
+      "year": 2025,
+      "authors": "T. Andrews, Mark Law, Sara Ahmadi-Abhari, Alessandra Russo",
+      "url": "https://api.semanticscholar.org/CorpusId:284487974",
+      "relevance": 1,
+      "abstract": "We introduce LearnAD, a neuro-symbolic method for predicting Alzheimer's disease from brain magnetic resonance imaging data, learning fully interpretable rules. LearnAD applies statistical models, Decision Trees, Random Forests, or GNNs to identify relevant brain connections, and then employs FastLAS to learn global rules. Our best instance outperforms Decision Trees, matches Support Vector Machine accuracy, and performs only slightly below Random Forests and GNNs trained on all features, all while remaining fully interpretable. Ablation studies show that our neuro-symbolic approach improves interpretability with comparable performance to pure statistical models. LearnAD demonstrates how symbolic learning can deepen our understanding of GNN behaviour in clinical neuroscience.",
+      "citations": 0
+    },
+    {
+      "title": "Knowledge-based Analogical Reasoning in Neuro-symbolic Latent Spaces",
+      "year": 2022,
+      "authors": "Vishwa Shah, Aditya Sharma, Gautam M. Shroff, L. Vig, T. Dash, A. Srinivasan",
+      "url": "https://api.semanticscholar.org/CorpusId:252367601",
+      "relevance": 1,
+      "abstract": "Analogical Reasoning problems challenge both connectionist and symbolic AI systems as these entail a combination of background knowledge, reasoning and pattern recognition. While symbolic systems ingest explicit domain knowledge and perform deductive reasoning, they are sensitive to noise and require inputs be mapped to preset symbolic features. Connectionist systems on the other hand can directly ingest rich input spaces such as images, text or speech and recognize pattern even with noisy inputs. However, connectionist models struggle to include explicit domain knowledge for deductive reasoning. In this paper, we propose a framework that combines the pattern recognition abilities of neural networks with symbolic reasoning and background knowledge for solving a class of Analogical Reasoning problems where the set of attributes and possible relations across them are known apriori. We take inspiration from the 'neural algorithmic reasoning' approach [DeepMind 2020] and use problem-specific background knowledge by (i) learning a distributed representation based on a symbolic model of the problem (ii) training neural-network transformations reflective of the relations involved in the problem and finally (iii) training a neural network encoder from images to the distributed representation in (i). These three elements enable us to perform search-based reasoning using neural networks as elementary functions manipulating distributed representations. We test this on visual analogy problems in RAVENs Progressive Matrices, and achieve accuracy competitive with human performance and, in certain cases, superior to initial end-to-end neural-network based approaches. While recent neural models trained at scale yield SOTA, our novel neuro-symbolic reasoning approach is a promising direction for this problem, and is arguably more general, especially for problems where domain knowledge is available.",
+      "citations": 7
+    },
+    {
+      "title": "Neuro-Symbolic Spatio-Temporal Reasoning",
+      "year": 2022,
+      "authors": "P. Hitzler, Md Kamruzzaman Sarker, Aaron Eberhart",
+      "url": "https://api.semanticscholar.org/CorpusId:255826012",
+      "relevance": 1,
+      "abstract": "Knowledge about space and time is necessary to solve problems in the physical world: An AI agent situated in the physical world and interacting with objects often needs to reason about positions of and relations between objects; and as soon as the agent plans its actions to solve a task, it needs to consider the temporal aspect (e.g., what actions to perform over time). Spatio-temporal knowledge, however, is required beyond interacting with the physical world, and is also often transferred to the abstract world of concepts through analogies and metaphors (e.g.,\"a threat that is hanging over our heads\"). As spatial and temporal reasoning is ubiquitous, different attempts have been made to integrate this into AI systems. In the area of knowledge representation, spatial and temporal reasoning has been largely limited to modeling objects and relations and developing reasoning methods to verify statements about objects and relations. On the other hand, neural network researchers have tried to teach models to learn spatial relations from data with limited reasoning capabilities. Bridging the gap between these two approaches in a mutually beneficial way could allow us to tackle many complex real-world problems, such as natural language processing, visual question answering, and semantic image segmentation. In this chapter, we view this integration problem from the perspective of Neuro-Symbolic AI. Specifically, we propose a synergy between logical reasoning and machine learning that will be grounded on spatial and temporal knowledge. Describing some successful applications, remaining challenges, and evaluation datasets pertaining to this direction is the main topic of this contribution.",
+      "citations": 0
+    },
+    {
+      "title": "Differentiable Sampling of Categorical Distributions Using the CatLog-Derivative Trick",
+      "year": 2023,
+      "authors": "Lennert De Smet, Emanuele Sansone, Pedro Zuidberg Dos Martires",
+      "url": "https://www.semanticscholar.org/paper/db5463470183203d89f35983bd56ff265344538c",
+      "relevance": 1,
+      "abstract": "Categorical random variables can faithfully represent the discrete and uncertain aspects of data as part of a discrete latent variable model. Learning in such models necessitates taking gradients with respect to the parameters of the categorical probability distributions, which is often intractable due to their combinatorial nature. A popular technique to estimate these otherwise intractable gradients is the Log-Derivative trick. This trick forms the basis of the well-known REINFORCE gradient estimator and its many extensions. While the Log-Derivative trick allows us to differentiate through samples drawn from categorical distributions, it does not take into account the discrete nature of the distribution itself. Our first contribution addresses this shortcoming by introducing the CatLog-Derivative trick - a variation of the Log-Derivative trick tailored towards categorical distributions. Secondly, we use the CatLog-Derivative trick to introduce IndeCateR, a novel and unbiased gradient estimator for the important case of products of independent categorical distributions with provably lower variance than REINFORCE. Thirdly, we empirically show that IndeCateR can be efficiently implemented and that its gradient estimates have significantly lower bias and variance for the same number of samples compared to the state of the art.",
+      "citations": 15
+    },
+    {
+      "title": "Learning Differentiable Programs with Admissible Neural Heuristics",
+      "year": 2020,
+      "authors": "Ameesh Shah, Eric Zhan, Jennifer J. Sun, Abhinav Verma, Yisong Yue, Swarat Chaudhuri",
+      "url": "https://www.semanticscholar.org/paper/27ea779283387a8453dc77c7f82c04a63b711d20",
+      "relevance": 1,
+      "abstract": "We study the problem of learning differentiable functions expressed as programs in a domain-specific language. Such programmatic models can offer benefits such as composability and interpretability; however, learning them requires optimizing over a combinatorial space of program \"architectures\". We frame this optimization problem as a search in a weighted graph whose paths encode top-down derivations of program syntax. Our key innovation is to view various classes of neural networks as continuous relaxations over the space of programs, which can then be used to complete any partial program. This relaxed program is differentiable and can be trained end-to-end, and the resulting training loss is an approximately admissible heuristic that can guide the combinatorial search. We instantiate our approach on top of the A-star algorithm and an iteratively deepened branch-and-bound search, and use these algorithms to learn programmatic classifiers in three sequence classification tasks. Our experiments show that the algorithms outperform state-of-the-art methods for program learning, and that they discover programmatic classifiers that yield natural interpretations and achieve competitive accuracy.",
+      "citations": 52
+    }
+  ]
+}

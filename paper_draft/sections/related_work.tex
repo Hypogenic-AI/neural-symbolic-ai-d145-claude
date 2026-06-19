@@ -1,0 +1,42 @@
+\section{Related Work}
+\label{sec:related}
+
+\para{Differentiable neuro-symbolic reasoning.} The dominant NeSy pattern is a neural
+perception module producing a distribution over symbols, a differentiable symbolic layer
+consuming those distributions, and end-to-end training from weak supervision on the final
+answer. \citet{manhaeve2021deepproblog} introduced this with DeepProbLog and the
+MNIST-addition benchmark, marginalizing over digit pairs consistent with the observed sum
+via exact weighted model counting. Subsequent work keeps the same objective but makes
+inference scale: Scallop uses configurable provenance semirings and differentiable top-$k$
+proofs~\citep{li2023scallop}; Logic Tensor Networks recast reasoning as fuzzy-logic
+satisfiability~\citep{badreddine2022ltn}; Dolphin vectorizes provenance on the
+GPU~\citep{naik2024dolphin}; and PLIA recognizes that the sum of two integer random
+variables is a convolution, computing it exactly with the FFT~\citep{decroos2024plia}.
+Constraint-as-loss methods such as Semantic Loss add a differentiable satisfaction term to
+any network~\citep{xu2018semantic}, and SATNet embeds a differentiable MAXSAT
+solver~\citep{wang2018satnet}. We reimplement the DeepProbLog marginalization objective in
+pure PyTorch (using the convolution insight of PLIA) precisely so that our cross-task
+contrast holds the method fixed: \emph{unlike} these works, our goal is not a faster or
+more accurate solver but an analysis of what the learned symbols mean.
+
+\para{Reasoning shortcuts and grounding.} \citet{marconato2023shortcuts} show that
+weakly-supervised NeSy can satisfy the training objective via concept assignments that
+differ from the intended ones, and \citet{vankrieken2024independence} analyze how the
+independence assumption underlying most NeSy likelihoods leaves latent concepts
+under-determined. These are largely theoretical or use synthetic concept tasks. We provide
+a controlled empirical demonstration on identical images where the \emph{only} varied
+factor is the rigidity of the symbolic constraint, and we quantify the effect end-to-end
+($d=12.5$). The systematic review of \citet{colelough2025review} flags
+explainability/trustworthiness as the field's biggest gap; our \gap is a concrete, cheap
+instrument for auditing exactly that.
+
+\para{Foundation models as perception.} \citet{road2025foundation} argue that the
+\emph{trained} perception module should be replaced by a \emph{prompted} frozen foundation
+model (``neuro-symbolic prompting''), reporting that trained NeSy beats prompting only
+marginally on MNIST-Sum5 and that its edge collapses under input noise; they also expose
+symbol hallucination but do not link prompting to it. We connect the two directly: a
+frozen VLM's symbols are fixed by pretraining, so the weak task signal cannot re-code them
+into a shortcut. \emph{Building on} their robustness observation, we measure with real
+GPT-4.1 vision that the frozen perceptor is in fact \emph{less} robust to Gaussian pixel
+noise than the trained CNN---its advantage is grounding, not robustness, a nuance the
+prior debate misses.

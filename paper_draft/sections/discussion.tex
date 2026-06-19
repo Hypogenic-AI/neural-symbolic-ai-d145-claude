@@ -1,0 +1,58 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\para{The phenomenon is identifiability, not method quality.} Every NeSy configuration in
+our study---\add, \parity, and even the pure-CNN baseline---is competent at its task. What
+differs is whether the symbolic constraint \emph{identifies} the latent symbols. Addition
+is rigid, so the only loss-zero solution grounds the digits. Parity is permissive, so the
+global optimum of an independent-softmax model collapses to a two-symbol even/odd code that
+discards nine bits of digit information the task never asks for. The model is being
+perfectly rational; the supervision is simply under-determined. Our end-to-end effect size
+($d=12.5$) gives an empirical anchor for the reasoning-shortcut theory of
+\citet{marconato2023shortcuts} and the independence-assumption analysis of
+\citet{vankrieken2024independence}.
+
+\para{Why foundation-model perception is different.} A trained-from-scratch perceptor's
+symbol code is a free variable the optimizer sets to minimize task loss, so it picks a
+shortcut. A frozen VLM's symbol code is fixed by pretraining on a vast prior that already
+binds the glyph ``7'' to the concept seven; the weak parity signal has no gradient to
+re-code it, so the gap collapses by construction. This reframes neuro-symbolic prompting
+not as a mere convenience but as a \emph{structural cure} for reasoning shortcuts---a point
+the prior position paper~\citep{road2025foundation} did not make.
+
+\para{Error analysis.} (i) The sub-chance parity seeds correspond to a clean even/odd
+partition misaligned to identity: the confusion matrix is block-structured
+(even$\leftrightarrow$even, odd$\leftrightarrow$odd) yet off the diagonal. (ii) VLM errors
+under noise are mostly confident wrong digits, not refusals---$0$ invalid parses across
+$2400$ calls. (iii) The CNN parity baseline ($0.90$--$0.98$) actually beats the parity NeSy
+on task accuracy at $\geq 3$k pairs: for an easy task the symbolic layer buys nothing and
+obscures the symbols, an extra cautionary data point.
+
+\para{Surprises.} Three results cut against intuition. First, some seeds reach
+\emph{below-chance} digit accuracy---the shortcut is so strong it anti-correlates with
+identity. Second, the uniform-marginal prior, a natural fix, fails. Third, the trained CNN
+\emph{out-robusts} the foundation model on pixel noise, opposite to the common belief that
+large pretrained models are universally more robust.
+
+\para{Limitations.} We use one CNN backbone and two symbolic tasks (one rigid, one
+permissive); the mechanism is about constraint identifiability and should generalize, but
+absolute numbers will vary with architecture and task, and we did not test heavier
+benchmarks (HWF, Visual Sudoku, CLEVR). We use i.i.d.\ Gaussian pixel noise; other
+corruptions (blur, rotation, adversarial) may rank the perceptors differently, and the VLM
+noise result is for \gptmini only. For cost control, the VLM digit/task accuracy is
+estimated on $600$ clean / $400$ per-noise-level images versus the full
+$5{,}000$-pair / $10{,}000$-image test set for the trained models, so the VLM point
+estimates have wider sampling error (the effects are nonetheless large relative to it).
+GPT-4.1 endpoints can change over time; we pin model strings, set \texttt{temperature}$=0$,
+and cache every raw response for exact re-analysis (a \texttt{gpt-5} vision probe returned
+empty strings and was excluded). Finally, MNIST is certainly in GPT-4.1's pretraining; the
+VLM's high digit accuracy reflects a genuinely pre-grounded perceptor---which is precisely
+the property under study---not a leak into the task, since no sums or parities were ever
+shown.
+
+\para{Broader implications.} In any weakly-supervised NeSy deployment where the symbolic
+knowledge is not perfectly identifying, high task accuracy is not evidence of correct
+symbol grounding. The practical levers are clear: audit latent symbol accuracy directly,
+spend a tiny concept-label budget where it matters, or adopt a pre-grounded foundation-model
+perceptor as a structural defense---accepting that its weakness is pixel-noise robustness,
+not grounding.

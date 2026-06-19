@@ -1,0 +1,207 @@
+\section{Results}
+\label{sec:results}
+
+We organize results around the five hypotheses: replication (\secref{sec:h1}), the
+structural \gap (\secref{sec:h2}), its optimization signature (\secref{sec:h3}),
+mitigations (\secref{sec:h4}), and frozen foundation-model perception with its
+noise trade-off (\secref{sec:h5}).
+
+\subsection{Replication: our marginalization NeSy matches the literature}
+\label{sec:h1}
+
+Our pure-PyTorch marginalization NeSy reaches $0.973 \pm 0.003$ single-digit sum accuracy
+at full data---squarely between DeepProbLog ($0.972$) and LTN ($0.980$)---with latent digit
+accuracy $0.987$. At $1{,}000$ pairs it beats the pure-CNN baseline $0.214$ versus $0.107$
+(Cohen's $d=2.93$, Welch $p=9.5\times10^{-3}$), and the gap widens as data shrinks---the
+canonical NeSy data-efficiency result (\figref{fig:dataeff}). This confirms our
+implementation is correct before we make any novel claim.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig1_data_efficiency.png}
+    \caption{\textbf{Data-efficiency replication (H1).} Sum accuracy versus number of
+    training pairs for our marginalization NeSy and the pure-CNN baseline on \add. NeSy
+    dominates the CNN in the low-data regime ($0.21$ vs $0.11$ at $1$k pairs) and the
+    advantage shrinks as data grows---reproducing the standard DeepProbLog/LTN result and
+    validating our implementation.}
+    \label{fig:dataeff}
+\end{figure}
+
+\subsection{The grounding gap is structural}
+\label{sec:h2}
+
+This is the core result. With an identical method on identical images, only the symbolic
+layer differs (\tabref{tab:gap}). The model gets parity right $98\%$ of the time
+\emph{while its digit symbols are at chance}. The difference in \gap between the two tasks
+is enormous: Cohen's $d=12.5$, Welch $p=3.9\times10^{-5}$, Mann--Whitney
+$p=3.2\times10^{-3}$ (Holm-adjusted $p=7.8\times10^{-5}$). Permutation-aligned digit
+accuracy for parity is also low (${\approx}0.21$), confirming the model has not learned a
+mere relabeling of the digits---it has collapsed the ten digits onto roughly two even/odd
+super-symbols (\figref{fig:grounding}).
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{The structural \gap (H2).} Same model, same images, full data
+    ($30$k pairs, $5$ seeds); only the symbolic layer changes. \add (rigid) grounds the
+    digits correctly; \parity (permissive) reaches the same task accuracy with digit
+    symbols at chance ($0.10$). The largest absolute \gap is in \textbf{bold}. Values are
+    mean with $95\%$ CI half-widths.}
+    \label{tab:gap}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Task (full data) & Task acc & Digit (symbol) acc & \gap \\
+        \midrule
+        \add (rigid)       & $0.973$ {\scriptsize $\pm 0.003$} & $0.987$ {\scriptsize $\pm 0.001$} & $-0.013$ {\scriptsize $\pm 0.002$} \\
+        \parity (permissive) & $0.980$ {\scriptsize $\pm 0.011$} & $0.114$ {\scriptsize $\pm 0.090$} & $\textbf{+0.866}$ {\scriptsize $\pm 0.097$} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig2_grounding_gap.png}
+    \caption{\textbf{The grounding gap (H2/H3).} \figleft Task accuracy is high and nearly
+    equal for both tasks, but digit (symbol) accuracy collapses to chance for \parity while
+    remaining near-perfect for \add; the \gap is the difference. \figright Per-seed parity
+    digit accuracy ranges from $0.002$ to $0.21$ at constant task accuracy---several seeds
+    fall \emph{below} the $0.10$ chance line, a perfect even/odd code maximally
+    misaligned to digit identity. The shortcut is an optimization choice, not a fixed
+    property of the task.}
+    \label{fig:grounding}
+\end{figure}
+
+\subsection{Shortcuts are an optimization phenomenon}
+\label{sec:h3}
+
+Across seeds at fixed task accuracy, \parity digit accuracy ranges from $0.002$ to $0.21$
+(\figref{fig:grounding}, right); several seeds land \emph{below} the $0.10$ chance level---a
+near-perfect even/odd code that is maximally wrong on digit identity. In contrast, \add
+digit accuracy is tight ($0.98$--$0.99$) at every data size. The parity gap also grows as
+data shrinks (digit accuracy stays ${\approx}0.11$--$0.15$ across all sizes, never
+recovering the digits), whereas \add grounds well once it has $\geq 3$k pairs (digit
+accuracy $0.89$ at $3$k, $0.99$ at $30$k). The model is not failing at parity; it is
+\emph{choosing} a different, equally optimal symbol code.
+
+\subsection{The gap is cheap to close---with the right signal}
+\label{sec:h4}
+
+The gap is actionable. \tabref{tab:mitigation} shows that ${\sim}50$--$100$ directly
+labeled digit images (only $0.7$--$1.3\%$ of the $7{,}500$ pairs) restore most symbol
+grounding at zero task-accuracy cost, and also eliminate the catastrophic
+near-zero-accuracy seeds. By contrast, the popular uniform-marginal prior regularizer
+\emph{fails}: encouraging the classifier to use all ten symbols uniformly does not break
+the even/odd ambiguity (it can spread mass \emph{within} each parity class), and at weight
+$1.0$ it makes grounding slightly worse ($0.121\!\to\!0.079$). This is an honest negative
+result for a natural fix (\figref{fig:mitigation}).
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Mitigations (H4).} \parity at $7.5$k pairs, $5$ seeds. A handful of
+    labeled digit images restores grounding at no task-accuracy cost (best
+    label-efficient operating point, $+50$/$+100$, in \textbf{bold}); the uniform-marginal
+    prior does not help and at high weight hurts. Dashes indicate task accuracy not the
+    target of the prior ablation.}
+    \label{tab:mitigation}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Mitigation & Digit acc & Task acc & \gap \\
+        \midrule
+        none ($0$ labels)            & $0.121$ & $0.954$ & $+0.834$ \\
+        $+10$ digit labels           & $0.488$ & $0.932$ & $+0.444$ \\
+        $+50$ digit labels           & $\textbf{0.817}$ & $0.944$ & $\textbf{+0.127}$ \\
+        $+100$ digit labels          & $\textbf{0.882}$ & $0.951$ & $\textbf{+0.069}$ \\
+        $+500$ digit labels          & $0.939$ & $0.958$ & $+0.019$ \\
+        \midrule
+        uniform-marginal prior ($w{=}0.1$) & $0.107$ & --- & (no help) \\
+        uniform-marginal prior ($w{=}1.0$) & $0.079$ & --- & (worse) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig3_mitigation.png}
+    \caption{\textbf{Closing the gap (H4).} Adding a small number of labeled digit images
+    rapidly restores digit (symbol) accuracy on \parity while task accuracy stays flat
+    near $0.95$; ${\sim}50$--$100$ labels suffice. The uniform-marginal prior (right) does
+    not break the even/odd shortcut.}
+    \label{fig:mitigation}
+\end{figure}
+
+\subsection{Frozen foundation-model perception escapes the gap}
+\label{sec:h5}
+
+With zero task-specific training, a frozen VLM reads the digits and the same symbolic
+parity layer computes the answer (\tabref{tab:llm}). The foundation model's symbols are
+\emph{pre-grounded} by pretraining; the weak task signal cannot re-code them, so the gap
+nearly vanishes---about $100\times$ smaller than the trained NeSy. On \add the VLM also
+grounds well (digit $0.95$, sum $0.91$). \Figref{fig:llm} visualizes the collapse.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Frozen-VLM perception (H5).} \parity with the trained CNN replaced by
+    a frozen GPT-4.1-family perceptor (no task training). Smallest \gap in \textbf{bold}.
+    The pre-grounded symbols cannot be re-coded by the weak parity signal, so the gap
+    collapses by ${\sim}100\times$.}
+    \label{tab:llm}
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Perceptor & Digit acc & Parity task acc & \gap \\
+        \midrule
+        Trained NeSy CNN     & $0.114$ & $0.980$ & $+0.866$ \\
+        Frozen \gptmini      & $0.943$ & $0.950$ & $+0.007$ \\
+        Frozen \gpt          & $0.953$ & $0.957$ & $\textbf{+0.003}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/fig4_llm_grounding.png}
+    \caption{\textbf{Foundation-model perception (H5).} The trained NeSy CNN reaches high
+    parity task accuracy with near-chance digit accuracy (large \gap), whereas a frozen
+    GPT-4.1 / GPT-4.1-mini perceptor achieves both high task \emph{and} high digit accuracy
+    (gap ${\approx}0$). Grounding comes from pretraining, not from the task signal.}
+    \label{fig:llm}
+\end{figure}
+
+\subsection{Noise robustness: a measured trade-off}
+\label{sec:noise}
+
+The frozen perceptor's advantage is grounding, not robustness. Under i.i.d.\ Gaussian
+pixel noise the trained CNN is \emph{more} robust at every level on both digit and sum
+accuracy (\tabref{tab:noise}, \figref{fig:noise}): it has seen the MNIST pixel
+distribution, while the frozen VLM has not. This complicates a naive reading of the
+prompting-versus-training debate---pretraining buys grounding but not pixel-level noise
+tolerance.
+
+\begin{table}[t]
+    \centering
+    \caption{\textbf{Noise robustness (H6).} Digit and sum accuracy under Gaussian pixel
+    noise of standard deviation $\sigma$, trained NeSy CNN versus frozen \gptmini. The
+    trained CNN is more robust at every level (best per column block in \textbf{bold});
+    the VLM's edge is grounding, not noise tolerance.}
+    \label{tab:noise}
+    \begin{tabular}{@{}ccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{Digit acc} & \multicolumn{2}{c}{Sum acc} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+        $\sigma$ & Trained NeSy & VLM & Trained NeSy & VLM \\
+        \midrule
+        $0.00$ & $\textbf{0.988}$ & $0.953$ & $\textbf{0.977}$ & $0.910$ \\
+        $0.25$ & $\textbf{0.963}$ & $0.873$ & $\textbf{0.927}$ & $0.780$ \\
+        $0.50$ & $\textbf{0.662}$ & $0.505$ & $\textbf{0.443}$ & $0.290$ \\
+        $1.00$ & $\textbf{0.235}$ & $0.103$ & $\textbf{0.092}$ & $0.065$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/fig5_noise.png}
+    \caption{\textbf{Noise robustness (H6).} Digit and sum accuracy degrade with Gaussian
+    pixel-noise $\sigma$ for the trained NeSy CNN and the frozen \gptmini perceptor. The
+    trained CNN degrades more gracefully at every level---its perception is matched to the
+    MNIST pixel distribution, which the frozen VLM never saw.}
+    \label{fig:noise}
+\end{figure}

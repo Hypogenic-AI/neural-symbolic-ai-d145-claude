@@ -1,0 +1,20 @@
+Neuro-symbolic (NeSy) systems perceive symbols with a neural network and reason over
+them with a symbolic layer, trained end-to-end from the final answer alone. The field
+reports \emph{task accuracy} and quietly assumes the network's internal symbols therefore
+mean what we think they mean. We show this assumption fails in a sharp, predictable way,
+and we identify exactly when. Using the \emph{same} marginalization model on the
+\emph{same} MNIST images, we contrast two symbolic tasks: addition ($a{+}b$, rigid) and
+parity-sum ($(a{+}b)\bmod 2$, permissive). The model reaches ${\sim}98\%$ accuracy on
+both, but its latent digit accuracy is $0.99$ for addition and only $0.11$ for
+parity---barely above the $0.10$ chance level. The resulting \emph{grounding gap}
+(task $-$ symbol accuracy) is $-0.01$ for addition versus $+0.87$ for parity (Cohen's
+$d=12.5$, Holm-adjusted $p=7.8\times10^{-5}$), because parity admits a perfect two-symbol
+even/odd shortcut that discards digit identity. We then show the gap is cheap to close
+with the right signal---${\sim}50$--$100$ labeled digit images restore symbol accuracy
+from $0.11$ to $0.88$ at no task-accuracy cost---but a popular uniform-marginal prior does
+not help. Finally, replacing the trained CNN with a \emph{frozen} GPT-4.1 vision model
+(zero task training) shrinks the parity gap to $+0.003$, three orders of magnitude
+smaller, because the foundation model's symbols are pre-grounded and the weak task signal
+cannot re-code them. The trade-off we measure is that the frozen model is \emph{less}
+robust to pixel noise: its advantage is grounding, not robustness. High task accuracy is
+not evidence of correct grounding---audit the symbols directly.

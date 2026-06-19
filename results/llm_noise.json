@@ -1,0 +1,46 @@
+[
+  {
+    "digit_acc": 0.9525,
+    "addition_task_acc": 0.91,
+    "parity_task_acc": 0.96,
+    "n_invalid": 0,
+    "n_pairs": 200,
+    "exp": "llm_noise",
+    "model": "gpt-4.1-mini",
+    "sigma": 0.0,
+    "n_images": 400
+  },
+  {
+    "digit_acc": 0.8725,
+    "addition_task_acc": 0.78,
+    "parity_task_acc": 0.9,
+    "n_invalid": 0,
+    "n_pairs": 200,
+    "exp": "llm_noise",
+    "model": "gpt-4.1-mini",
+    "sigma": 0.25,
+    "n_images": 400
+  },
+  {
+    "digit_acc": 0.505,
+    "addition_task_acc": 0.29,
+    "parity_task_acc": 0.62,
+    "n_invalid": 0,
+    "n_pairs": 200,
+    "exp": "llm_noise",
+    "model": "gpt-4.1-mini",
+    "sigma": 0.5,
+    "n_images": 400
+  },
+  {
+    "digit_acc": 0.1025,
+    "addition_task_acc": 0.065,
+    "parity_task_acc": 0.485,
+    "n_invalid": 0,
+    "n_pairs": 200,
+    "exp": "llm_noise",
+    "model": "gpt-4.1-mini",
+    "sigma": 1.0,
+    "n_images": 400
+  }
+]

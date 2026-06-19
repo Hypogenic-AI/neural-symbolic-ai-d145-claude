@@ -1,0 +1,8 @@
+Resource finding phase completed successfully.
+Timestamp: 2026-06-19T16:30:58+00:00
+Topic: Neural-Symbolic learning
+Papers downloaded: 14
+Datasets prepared: 2 (MNIST, MNIST-addition)
+Repositories cloned: 6 (deepproblog, scallop, logictensornetworks, semantic_loss, neurasp, dolphin)
+Deliverables: literature_review.md, resources.md, papers/README.md, datasets/README.md, code/README.md
+Recommended experiment: MNIST single-digit addition, pure-PyTorch marginalization NeSy model vs CNN baseline, data-efficiency curve.

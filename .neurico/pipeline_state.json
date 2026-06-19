@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-06-19T16:11:11.138233",
+  "stages": {
+    "resource_finder": {
+      "status": "completed",
+      "started_at": "2026-06-19T16:11:11.138706",
+      "completed_at": "2026-06-19T16:31:12.962673",
+      "success": true,
+      "outputs": {
+        "literature_review": "/workspaces/neural-symbolic-ai-d145-claude/literature_review.md",
+        "resources_catalog": "/workspaces/neural-symbolic-ai-d145-claude/resources.md",
+        "papers_dir": "/workspaces/neural-symbolic-ai-d145-claude/papers",
+        "datasets_dir": "/workspaces/neural-symbolic-ai-d145-claude/datasets",
+        "code_dir": "/workspaces/neural-symbolic-ai-d145-claude/code"
+      }
+    },
+    "experiment_runner": {
+      "status": "completed",
+      "started_at": "2026-06-19T16:31:12.963073",
+      "completed_at": "2026-06-19T16:52:48.401239",
+      "success": true,
+      "outputs": {
+        "success": true,
+        "return_code": 0,
+        "elapsed_time": 1295.427307844162,
+        "log_file": "/workspaces/neural-symbolic-ai-d145-claude/logs/execution_claude.log",
+        "transcript_file": "/workspaces/neural-symbolic-ai-d145-claude/logs/execution_claude_transcript.jsonl"
+      }
+    }
+  },
+  "current_stage": null,
+  "completed": true,
+  "completed_at": "2026-06-19T16:52:48.401925"
+}

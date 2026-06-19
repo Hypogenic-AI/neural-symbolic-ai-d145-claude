@@ -1,0 +1,14 @@
+deepproblog_neural_probabilistic_logic | http://arxiv.org/abs/1907.08194v2 | Neural Probabilistic Logic Programming in DeepProbLog
+semantic_loss_symbolic_knowledge | http://arxiv.org/abs/1411.4413v2 | Observation of the rare $B^0_s\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data
+logic_tensor_networks | http://arxiv.org/abs/cs/0404023v2 | Propositional computability logic I
+scallop_neurosymbolic_programming | http://arxiv.org/abs/1411.4413v2 | Observation of the rare $B^0_s\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data
+neurasp_neural_answer_set_programming | http://arxiv.org/abs/2307.07700v1 | NeurASP: Embracing Neural Networks into Answer Set Programming
+neural_logic_machines | http://arxiv.org/abs/1904.11694v1 | Neural Logic Machines
+ns_cl_concept_learner | http://arxiv.org/abs/1904.12584v1 | The Neuro-Symbolic Concept Learner: Interpreting Scenes, Words, and Sentences From Natural Supervision
+satnet_differentiable_sat | http://arxiv.org/abs/1905.12149v1 | SATNet: Bridging deep learning and logical reasoning using a differentiable satisfiability solver
+dolphin_scalable_neurosymbolic | http://arxiv.org/abs/2410.03348v6 | Dolphin: A Programmable Framework for Scalable Neurosymbolic Learning
+neurosymbolic_ai_3rd_wave | http://arxiv.org/abs/2505.20313v1 | Reasoning in Neurosymbolic AI
+neurosymbolic_ai_2024_systematic_review | http://arxiv.org/abs/1411.4413v2 | Observation of the rare $B^0_s\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data
+road_generalizable_nesy_foundation_models | http://arxiv.org/abs/2509.02918v1 | Single Domain Generalization in Diabetic Retinopathy: A Neuro-Symbolic Learning Approach
+interpretable_nesy_concept_reasoning_dcr | http://arxiv.org/abs/1809.09702v1 | The Origins Space Telescope (OST) Mission Concept Study Interim Report
+fast_convoluted_story_integer_arithmetic | http://arxiv.org/abs/2410.12389v1 | A Fast Convoluted Story: Scaling Probabilistic Inference for Integer Arithmetic
